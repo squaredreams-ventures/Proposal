@@ -9,6 +9,7 @@ import {
   TerminalKey,
   formatINR,
 } from '../data/citraahaData';
+import { VolumeStressTestSlider } from './VolumeStressTestSlider';
 
 interface FinancialsSectionProps {
   terminal: TerminalKey;
@@ -220,7 +221,7 @@ export function FinancialsSection({ terminal, onTerminalChange }: FinancialsSect
             </div>
             <div>
               <p className="text-xs text-[#78716C] mb-1">Estimated CapEx</p>
-              <p className="tabular-nums-mono text-2xl font-bold text-[#141413]">₹15,00,000</p>
+              <p className="tabular-nums-mono text-2xl font-bold text-[#141413]">₹18,50,000</p>
             </div>
           </div>
 
@@ -232,7 +233,7 @@ export function FinancialsSection({ terminal, onTerminalChange }: FinancialsSect
                   Live Daily Volume Simulator
                 </h3>
                 <p className="text-xs sm:text-sm text-[#57534E] mt-0.5">
-                  Stress-test monthly profit and ₹15,00,000 CapEx payback against ₹2,73,000/mo fixed overhead.
+                  Stress-test monthly profit and ₹18,50,000 CapEx payback against ₹2,73,000/mo fixed overhead.
                 </p>
               </div>
               <div className="px-4 py-2 rounded-lg bg-white border border-[#E7E5E4] shrink-0">
@@ -244,25 +245,7 @@ export function FinancialsSection({ terminal, onTerminalChange }: FinancialsSect
               </div>
             </div>
 
-            <div>
-              <div className="flex justify-between text-[11px] font-medium text-[#78716C] mb-2 tabular-nums-mono">
-                <span>45/day</span>
-                <span>60/day</span>
-                <span>90/day</span>
-                <span>108/day</span>
-                <span>150/day</span>
-              </div>
-              <input
-                type="range"
-                min={45}
-                max={150}
-                step={1}
-                value={dailyCups}
-                onChange={(e) => setDailyCups(Number(e.target.value))}
-                className="citrus-slider"
-                aria-label="Simulate daily cup volume"
-              />
-            </div>
+            <VolumeStressTestSlider value={dailyCups} onChange={setDailyCups} />
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
               <div>
@@ -288,7 +271,7 @@ export function FinancialsSection({ terminal, onTerminalChange }: FinancialsSect
                 </p>
               </div>
               <div className="lg:border-l lg:border-[#E7E5E4] lg:pl-6">
-                <p className="text-xs text-[#78716C] mb-1">CapEx Payback (₹15L)</p>
+                <p className="text-xs text-[#78716C] mb-1">CapEx Payback (₹18.5L)</p>
                 <p className="tabular-nums-mono text-2xl font-bold text-[#F58220]">
                   {paybackMonths !== null ? `${paybackMonths.toFixed(1)} mos` : 'N/A'}
                 </p>
@@ -385,7 +368,7 @@ export function FinancialsSection({ terminal, onTerminalChange }: FinancialsSect
                 </div>
                 <div className="flex justify-between text-xs text-[#78716C]">
                   <dt>Startup CapEx</dt>
-                  <dd className="tabular-nums-mono font-semibold text-[#141413]">₹15,00,000</dd>
+                  <dd className="tabular-nums-mono font-semibold text-[#141413]">₹18,50,000</dd>
                 </div>
               </dl>
             </div>

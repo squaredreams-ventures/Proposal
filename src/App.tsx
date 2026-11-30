@@ -48,8 +48,8 @@ export default function App() {
           <Navbar />
           <main>
             <OrangeOdysseySection terminal={terminal} />
-            <OriginSection />
             <MenuSection terminal={terminal} onTerminalChange={setTerminal} />
+            <OriginSection />
             <FinancialsSection terminal={terminal} onTerminalChange={setTerminal} />
             <AirportSection />
           </main>

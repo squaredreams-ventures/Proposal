@@ -32,33 +32,52 @@ export function OriginSection() {
           </div>
         </motion.div>
 
-        {/* Four Core Brand Pillars (Crisp Hairline Strip) */}
+        {/* Four Core Brand Pillars with Editorial Photography */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-[#E7E5E4]"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
         >
-          {BRAND_PILLARS.map((pillar, idx) => (
-            <div
+          {BRAND_PILLARS.map((pillar) => (
+            <article
               key={pillar.number}
-              className={
-                idx === 0
-                  ? 'lg:pr-7'
-                  : idx === BRAND_PILLARS.length - 1
-                  ? 'lg:pl-7'
-                  : 'lg:px-7'
-              }
+              className="group rounded-2xl overflow-hidden bg-white/92 border border-[#E7E5E4] flex flex-col transition-shadow duration-300 hover:shadow-[0_12px_26px_-14px_rgba(20,20,19,0.14)]"
             >
-              <span className="tabular-nums-mono text-xs font-semibold text-[#F58220]">
-                {pillar.number}.
-              </span>
-              <h3 className="font-display text-lg font-bold text-[#141413] mt-1.5 mb-2">
-                {pillar.title}
-              </h3>
-              <p className="text-sm text-[#57534E] leading-relaxed">{pillar.summary}</p>
-            </div>
+              <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-[#FFF4EA] via-[#FAF8F5] to-[#ECFDF3] border-b border-[#E7E5E4] flex items-center justify-center">
+                <div
+                  aria-hidden="true"
+                  className="text-center px-4 select-none pointer-events-none"
+                >
+                  <span className="tabular-nums-mono text-xs font-semibold text-[#F58220] block">
+                    {pillar.number}
+                  </span>
+                  <span className="font-display text-sm font-semibold text-[#141413]">
+                    {pillar.title}
+                  </span>
+                </div>
+                <img
+                  src={pillar.image}
+                  alt={pillar.imageAlt}
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                />
+              </div>
+              <div className="p-5 flex-1 flex flex-col">
+                <span className="tabular-nums-mono text-xs font-semibold text-[#F58220]">
+                  {pillar.number}.
+                </span>
+                <h3 className="font-display text-lg font-bold text-[#141413] mt-1.5 mb-2 leading-snug">
+                  {pillar.title}
+                </h3>
+                <p className="text-sm text-[#57534E] leading-relaxed">{pillar.summary}</p>
+              </div>
+            </article>
           ))}
         </motion.div>
 

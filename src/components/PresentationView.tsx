@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
-  ArrowUpRight,
   Check,
   ChevronDown,
   ChevronUp,
@@ -12,9 +11,6 @@ import {
 } from 'lucide-react';
 import {
   motion,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -27,8 +23,6 @@ import {
   EditableMetric,
   FINANCIAL_CONSTANTS,
   FounderProfile,
-  MENU_VARIANTS,
-  MenuVariant,
   PitchDeckState,
   TERMINAL_CONFIGS,
   TerminalKey,
@@ -39,7 +33,8 @@ import {
 } from '../data/citraahaData';
 import { CitraahaLogo, PauseMotif } from './CitraahaLogo';
 import { OrangeOdysseyMorphStage } from './OrangeOdysseyMorphStage';
-import { VariantIllustration } from './MenuSection';
+import { InteractiveMenuGrid } from './MenuSection';
+import { VolumeStressTestSlider } from './VolumeStressTestSlider';
 import { VersionSwitcher, ViewMode } from './VersionSwitcher';
 import { HeroFloatingOrange3D } from './HeroFloatingOrange3D';
 import KIOSK_IMAGE_URL from '../assets/images/citraaha_kiosk_concept_1795967776106.jpg';
@@ -98,12 +93,6 @@ const CREATIVE_ODYSSEY_CHAPTERS: CreativeChapter[] = [
   },
 ];
 
-const CREATIVE_MENU_NOTES: Record<MenuVariant['id'], string> = {
-  pure: 'Pure Valencia sunlight—offered with 10 whole almonds so whole-food fiber travels with every sip.',
-  'chia-basil': 'Hydrated chia and sabja seeds suspended in cold-pressed gold—clean, steady energy for dry cabin air.',
-  'ginger-salt': 'Freshly pressed ginger root and trace mineral salt—a crisp, grounding lift before long-haul skies.',
-};
-
 const textStagger = {
   hidden: { opacity: 0 },
   visible: {
@@ -120,172 +109,6 @@ const textReveal = {
     transition: { duration: 0.42, ease: [0.16, 1, 0.3, 1] as const },
   },
 };
-
-interface VisualLeftMenuCardProps {
-  variant: MenuVariant;
-  poeticNote: string;
-  currentPrice: number;
-  altPrice: number;
-  altLabel: string;
-  isExpanded: boolean;
-  onToggleExpand: () => void;
-  featured?: boolean;
-}
-
-/**
- * Visual-Left / Text-Right menu card with Framer Motion pointer-tracked 3D tilt
- * and dynamic shadow depth on hover.
- */
-function VisualLeftMenuCard({
-  variant,
-  poeticNote,
-  currentPrice,
-  altPrice,
-  altLabel,
-  isExpanded,
-  onToggleExpand,
-  featured = false,
-}: VisualLeftMenuCardProps) {
-  const cardRef = useRef<HTMLElement>(null);
-  const prefersReducedMotion = useReducedMotion();
-
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const glowX = useMotionValue(50);
-  const glowY = useMotionValue(50);
-
-  const springConfig = { stiffness: 250, damping: 24, mass: 0.6 };
-  const smoothX = useSpring(pointerX, springConfig);
-  const smoothY = useSpring(pointerY, springConfig);
-
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [5, -5]);
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-5, 5]);
-  const sheenBg = useMotionTemplate`radial-gradient(360px circle at ${glowX}% ${glowY}%, rgba(245, 130, 32, 0.08), rgba(21, 128, 61, 0.035) 45%, transparent 72%)`;
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (prefersReducedMotion || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const xNorm = (e.clientX - rect.left) / rect.width;
-    const yNorm = (e.clientY - rect.top) / rect.height;
-    pointerX.set(xNorm - 0.5);
-    pointerY.set(yNorm - 0.5);
-    glowX.set(xNorm * 100);
-    glowY.set(yNorm * 100);
-  };
-
-  const handleMouseLeave = () => {
-    pointerX.set(0);
-    pointerY.set(0);
-    glowX.set(50);
-    glowY.set(50);
-  };
-
-  return (
-    <div className="perspective-stage">
-      <motion.article
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={
-          prefersReducedMotion
-            ? undefined
-            : { rotateX, rotateY, transformStyle: 'preserve-3d' }
-        }
-        whileHover={{
-          y: -5,
-          scale: 1.008,
-          boxShadow:
-            '0 22px 44px -16px rgba(245, 130, 32, 0.15), 0 12px 24px -10px rgba(20, 20, 19, 0.08)',
-        }}
-        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className={`relative rounded-2xl bg-white/92 border border-[#E7E5E4] hover:border-[#F58220]/70 transition-colors p-5 sm:p-6 shadow-[0_2px_10px_rgba(20,20,19,0.03)] will-change-transform ${
-          featured ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-center' : 'grid grid-cols-1 sm:grid-cols-12 gap-5 items-center'
-        }`}
-      >
-        {!prefersReducedMotion && (
-          <motion.div
-            style={{ background: sheenBg }}
-            className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 hover:opacity-100 transition-opacity duration-200"
-            aria-hidden="true"
-          />
-        )}
-
-        {/* Primary Visual strictly on the LEFT */}
-        <div
-          className={featured ? 'lg:col-span-5' : 'sm:col-span-5'}
-          style={prefersReducedMotion ? undefined : { transform: 'translateZ(16px)' }}
-        >
-          <VariantIllustration variant={variant.id} />
-        </div>
-
-        {/* Crisp Creative Copy on the RIGHT */}
-        <div
-          className={`relative space-y-3 ${featured ? 'lg:col-span-7 lg:pl-2' : 'sm:col-span-7'}`}
-          style={prefersReducedMotion ? undefined : { transform: 'translateZ(10px)' }}
-        >
-          <div className="flex items-center justify-between text-xs text-[#57534E]">
-            <span className="font-semibold text-[#F58220]">{variant.rankTag}</span>
-            <span className="tabular-nums-mono">
-              {variant.volume} · {variant.mixPercent}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3
-              className={`font-display font-bold text-[#141413] ${
-                featured ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'
-              }`}
-            >
-              {variant.name}
-            </h3>
-            <div className="flex items-baseline gap-2.5">
-              <span className="tabular-nums-mono text-2xl font-bold text-[#141413]">
-                {formatINR(currentPrice)}
-              </span>
-              <span className="tabular-nums-mono text-xs text-[#78716C]">
-                {altLabel} {formatINR(altPrice)}
-              </span>
-            </div>
-          </div>
-
-          <p className="text-sm sm:text-[15px] text-[#57534E] leading-relaxed">{poeticNote}</p>
-
-          <div className="pt-2 border-t border-[#E7E5E4] flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs text-[#57534E]">
-              <span className="font-medium text-[#15803D]">{variant.highlights[0]}</span>
-              <span aria-hidden="true">·</span>
-              <span>{variant.highlights[1]}</span>
-            </div>
-
-            <button
-              type="button"
-              onClick={onToggleExpand}
-              aria-expanded={isExpanded}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#141413] hover:text-[#F58220] transition-colors cursor-pointer"
-            >
-              <span>{isExpanded ? 'Hide Notes' : 'Fiber Notes'}</span>
-              {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-            </button>
-          </div>
-
-          {isExpanded && (
-            <div className="pt-2.5 border-t border-[#E7E5E4] space-y-1.5 text-xs text-[#57534E]">
-              <p className="leading-relaxed">
-                <span className="font-semibold text-[#15803D]">Fiber balance: </span>
-                {variant.fiberNote}
-              </p>
-              <ul className="space-y-0.5">
-                {variant.ingredients.map((ing) => (
-                  <li key={ing}>· {ing}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      </motion.article>
-    </div>
-  );
-}
 
 interface PresentationViewProps {
   terminal: TerminalKey;
@@ -310,7 +133,6 @@ export function PresentationView({
   const [dockCollapsed, setDockCollapsed] = useState<boolean>(false);
 
   // Interactive states
-  const [expandedMenuId, setExpandedMenuId] = useState<MenuVariant['id'] | null>(null);
   const [dailyCups, setDailyCups] = useState<number>(90);
   const [craftImgError, setCraftImgError] = useState(false);
   const [kioskImgError, setKioskImgError] = useState(false);
@@ -534,7 +356,7 @@ export function PresentationView({
             <div>
               <p className="text-[11px] font-medium text-[#78716C]">Concourse Footprint</p>
               <p className="tabular-nums-mono text-xl sm:text-2xl font-bold text-[#141413]">
-                80 sq ft <span className="text-xs font-normal text-[#78716C]">· ₹15L CapEx</span>
+                80 sq ft <span className="text-xs font-normal text-[#78716C]">· ₹18.5L CapEx</span>
               </p>
             </div>
           </div>
@@ -697,10 +519,10 @@ export function PresentationView({
                       <motion.button
                         variants={textReveal}
                         type="button"
-                        onClick={() => scrollToId('pres-human')}
+                        onClick={() => scrollToId('pres-menu')}
                         className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#F58220] hover:bg-[#D96B0C] rounded-lg transition-colors cursor-pointer"
                       >
-                        <span>Why Humans Matter</span>
+                        <span>Explore the Menu</span>
                         <ArrowDown className="w-4 h-4" />
                       </motion.button>
                     )}
@@ -713,13 +535,41 @@ export function PresentationView({
       </div>
 
       {/* ===================================================================== */}
-      {/* ACT 03: HUMAN-CENTRIC HEALTH CARE (PHOTO LEFT, MANIFESTO RIGHT)       */}
+      {/* ACT 03: SIGNATURE TRIO CAROUSEL SHOWCASE                              */}
+      {/* ===================================================================== */}
+      <section
+        id="pres-menu"
+        className="py-16 sm:py-24 bg-milky-mesh-alt border-t border-[#E7E5E4]"
+      >
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <p className="text-xs font-semibold text-[#F58220]">
+                Fiber-Conscious Menu · Zero Added Sugar
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#141413]">
+                Three pours built for cabin altitude.
+              </h2>
+            </div>
+
+            <p className="text-xs sm:text-sm text-[#57534E] max-w-md lg:text-right leading-relaxed">
+              Select a variant above the cup to explore each cold-pressed pour and its nutrition notes.
+            </p>
+          </div>
+
+          {/* Interactive Centered Cup Carousel */}
+          <InteractiveMenuGrid />
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* ACT 04: CORE PRINCIPLES & HUMAN-CENTRIC HEALTH CARE                   */}
       {/* ===================================================================== */}
       <section
         id="pres-human"
-        className="py-16 sm:py-24 bg-milky-mesh-alt border-t border-[#E7E5E4]"
+        className="py-16 sm:py-24 bg-milky-mesh border-t border-[#E7E5E4]"
       >
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-16">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-14">
           {/* Asymmetric 7/5 Visual-Left Split */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -780,126 +630,56 @@ export function PresentationView({
             </div>
           </motion.div>
 
-          {/* Alternative Asymmetric 12-Col Pillar Rhythm (7+5 then 5+7) */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-            {BRAND_PILLARS.map((pillar, idx) => {
-              const spanClass =
-                idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
-              return (
-                <motion.div
-                  key={pillar.number}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.4, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  className={`${spanClass} rounded-2xl bg-white/90 border border-[#E7E5E4] p-6 sm:p-7 flex flex-col justify-between gap-3`}
-                >
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="font-display text-xl font-bold text-[#141413]">
-                      {pillar.title}
-                    </h3>
-                    <span className="tabular-nums-mono text-xs font-semibold text-[#F58220] shrink-0">
+          {/* All 4 Core Principle Cards Unified in One Crisp Row */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+            {BRAND_PILLARS.map((pillar, idx) => (
+              <motion.article
+                key={pillar.number}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.42, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                className="group rounded-2xl overflow-hidden bg-white/95 border border-[#E7E5E4] flex flex-col transition-shadow duration-300 hover:shadow-[0_12px_28px_-14px_rgba(20,20,19,0.14)]"
+              >
+                {/* Editorial Photo Header */}
+                <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-[#FFF4EA] via-[#FAF8F5] to-[#ECFDF3] border-b border-[#E7E5E4] flex items-center justify-center shrink-0">
+                  <div
+                    aria-hidden="true"
+                    className="text-center px-4 select-none pointer-events-none"
+                  >
+                    <span className="tabular-nums-mono text-xs font-semibold text-[#F58220] block">
                       {pillar.number}
                     </span>
+                    <span className="font-display text-sm font-semibold text-[#141413]">
+                      {pillar.title}
+                    </span>
                   </div>
-                  <p className="text-sm text-[#57534E] leading-relaxed max-w-xl">
+                  <img
+                    src={pillar.image}
+                    alt={pillar.imageAlt}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+
+                {/* Principle Copy */}
+                <div className="p-5 flex-1 flex flex-col">
+                  <span className="tabular-nums-mono text-xs font-semibold text-[#F58220]">
+                    {pillar.number} / 04
+                  </span>
+                  <h3 className="font-display text-lg font-bold text-[#141413] mt-1.5 mb-2 leading-snug text-balance">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm text-[#57534E] leading-relaxed">
                     {pillar.summary}
                   </p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================== */}
-      {/* ACT 04: SIGNATURE TRIO (VISUAL-LEFT ASYMMETRIC + 3D HOVER TILT)       */}
-      {/* ===================================================================== */}
-      <section
-        id="pres-menu"
-        className="py-16 sm:py-24 bg-milky-mesh border-t border-[#E7E5E4]"
-      >
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-10">
-          {/* Z-Pattern Header: Context Left, Switcher + Short Copy Right */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-2">
-              <p className="text-xs font-semibold text-[#F58220]">
-                Fiber-Conscious Menu · Zero Added Sugar
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#141413]">
-                Three pours built for cabin altitude.
-              </h2>
-            </div>
-
-            <div className="flex flex-col sm:items-end gap-2.5">
-              <div
-                className="inline-flex items-center p-1 rounded-lg bg-white border border-[#E7E5E4]"
-                role="group"
-                aria-label="Select terminal pricing"
-              >
-                <button
-                  type="button"
-                  onClick={() => onTerminalChange('domestic')}
-                  className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                    terminal === 'domestic'
-                      ? 'bg-[#F58220] text-white'
-                      : 'text-[#57534E] hover:text-[#141413]'
-                  }`}
-                >
-                  Domestic
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onTerminalChange('international')}
-                  className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                    terminal === 'international'
-                      ? 'bg-[#F58220] text-white'
-                      : 'text-[#57534E] hover:text-[#141413]'
-                  }`}
-                >
-                  International
-                </button>
-              </div>
-              <p className="text-xs text-[#57534E] max-w-md lg:text-right">
-                Juicing leaves fiber behind—so we invite it back with whole almonds, hydrated chia,
-                and fresh ginger.
-              </p>
-            </div>
-          </div>
-
-          {/* Asymmetric Visual-Left Showcase: Flagship full-width hero card + 2 balanced visual-left cards */}
-          <div className="space-y-6">
-            <VisualLeftMenuCard
-              variant={MENU_VARIANTS[0]}
-              poeticNote={CREATIVE_MENU_NOTES[MENU_VARIANTS[0].id]}
-              currentPrice={term.prices[MENU_VARIANTS[0].priceIndex]}
-              altPrice={term.altPrices[MENU_VARIANTS[0].priceIndex]}
-              altLabel={term.altLabel}
-              isExpanded={expandedMenuId === MENU_VARIANTS[0].id}
-              onToggleExpand={() =>
-                setExpandedMenuId(
-                  expandedMenuId === MENU_VARIANTS[0].id ? null : MENU_VARIANTS[0].id
-                )
-              }
-              featured
-            />
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-              {MENU_VARIANTS.slice(1).map((variant) => (
-                <VisualLeftMenuCard
-                  key={variant.id}
-                  variant={variant}
-                  poeticNote={CREATIVE_MENU_NOTES[variant.id]}
-                  currentPrice={term.prices[variant.priceIndex]}
-                  altPrice={term.altPrices[variant.priceIndex]}
-                  altLabel={term.altLabel}
-                  isExpanded={expandedMenuId === variant.id}
-                  onToggleExpand={() =>
-                    setExpandedMenuId(expandedMenuId === variant.id ? null : variant.id)
-                  }
-                />
-              ))}
-            </div>
+                </div>
+              </motion.article>
+            ))}
           </div>
         </div>
       </section>
@@ -983,25 +763,7 @@ export function PresentationView({
                   </div>
                 </div>
 
-                <div>
-                  <div className="flex justify-between text-[11px] text-[#78716C] mb-2 tabular-nums-mono">
-                    <span>45</span>
-                    <span>60</span>
-                    <span>90 Base</span>
-                    <span>108</span>
-                    <span>150 Peak</span>
-                  </div>
-                  <input
-                    type="range"
-                    min={45}
-                    max={150}
-                    step={1}
-                    value={dailyCups}
-                    onChange={(e) => setDailyCups(Number(e.target.value))}
-                    className="citrus-slider"
-                    aria-label="Simulate daily cup volume"
-                  />
-                </div>
+                <VolumeStressTestSlider value={dailyCups} onChange={setDailyCups} />
 
                 <div className="grid grid-cols-2 gap-5 pt-2 border-t border-[#E7E5E4]">
                   <div>
@@ -1027,7 +789,7 @@ export function PresentationView({
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-[#78716C]">CapEx Payback (₹15L)</p>
+                    <p className="text-xs text-[#78716C]">CapEx Payback (₹18.5L)</p>
                     <p className="tabular-nums-mono text-xl font-bold text-[#F58220]">
                       {paybackMonths !== null ? `${paybackMonths.toFixed(1)} mos` : 'N/A'}
                     </p>
@@ -1376,94 +1138,30 @@ export function PresentationView({
             ))}
           </div>
 
-          {/* Founder Spotlight — Srinivas Majji (Identity Left, Story & Quote Right) */}
+          {/* Founder Perspective — Editorial Story Left, Concept & Conviction Right */}
           <div
             className={`rounded-2xl border p-6 sm:p-8 transition-colors ${
               isEditing ? 'bg-[#FFFDF9] border-[#F58220]' : 'bg-white/95 border-[#E7E5E4]'
             }`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-              <div className="lg:col-span-4 space-y-3">
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-xl bg-[#141413] text-white flex items-center justify-center font-display text-lg font-bold shrink-0">
-                    {isEditing ? (
-                      <input
-                        aria-label="Founder initials"
-                        type="text"
-                        maxLength={3}
-                        value={pitchState.founderProfile.initials}
-                        onChange={(e) =>
-                          handleFounderChange('initials', e.target.value.toUpperCase())
-                        }
-                        className="w-10 text-center bg-transparent text-white font-display text-lg font-bold focus:outline-none border-b border-[#F58220]"
-                      />
-                    ) : (
-                      pitchState.founderProfile.initials
-                    )}
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold text-[#F58220]">Founder</p>
-                    {isEditing ? (
-                      <input
-                        aria-label="Founder name"
-                        type="text"
-                        value={pitchState.founderProfile.name}
-                        onChange={(e) => handleFounderChange('name', e.target.value)}
-                        className="w-full rounded-md border border-[#E7E5E4] px-2 py-0.5 font-display text-lg font-bold text-[#141413]"
-                      />
-                    ) : (
-                      <h3 className="font-display text-xl sm:text-2xl font-bold text-[#141413]">
-                        {pitchState.founderProfile.name}
-                      </h3>
-                    )}
-                  </div>
-                </div>
-
+              <div className="lg:col-span-5">
                 {isEditing ? (
-                  <div className="space-y-2">
-                    <input
-                      aria-label="Founder role"
-                      type="text"
-                      value={pitchState.founderProfile.role}
-                      onChange={(e) => handleFounderChange('role', e.target.value)}
-                      className="w-full rounded-md border border-[#E7E5E4] px-2.5 py-1 text-xs font-medium text-[#141413]"
-                    />
-                    <input
-                      aria-label="Founder location"
-                      type="text"
-                      value={pitchState.founderProfile.location}
-                      onChange={(e) => handleFounderChange('location', e.target.value)}
-                      className="w-full rounded-md border border-[#E7E5E4] px-2.5 py-1 text-xs text-[#57534E]"
-                    />
-                    <input
-                      aria-label="Founder LinkedIn URL"
-                      type="url"
-                      value={pitchState.founderProfile.linkedinUrl}
-                      onChange={(e) => handleFounderChange('linkedinUrl', e.target.value)}
-                      className="w-full rounded-md border border-[#E7E5E4] px-2.5 py-1 text-xs text-[#57534E]"
-                    />
-                  </div>
+                  <textarea
+                    aria-label="Founder background"
+                    rows={5}
+                    value={pitchState.founderProfile.background}
+                    onChange={(e) => handleFounderChange('background', e.target.value)}
+                    className="w-full rounded-md border border-[#E7E5E4] px-3 py-2 text-sm text-[#141413] leading-relaxed"
+                  />
                 ) : (
-                  <div className="space-y-2">
-                    <p className="text-sm font-medium text-[#141413]">
-                      {pitchState.founderProfile.role}
-                    </p>
-                    <p className="text-xs text-[#57534E]">{pitchState.founderProfile.location}</p>
-                    <a
-                      href={pitchState.founderProfile.linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#141413] hover:text-[#F58220] transition-colors pt-1"
-                    >
-                      <span>Connect on LinkedIn</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
+                  <p className="text-sm sm:text-[15px] text-[#141413] leading-relaxed font-medium">
+                    {pitchState.founderProfile.background}
+                  </p>
                 )}
               </div>
 
-              <div className="lg:col-span-8 space-y-3 lg:border-l lg:border-[#E7E5E4] lg:pl-8">
+              <div className="lg:col-span-7 space-y-3 lg:border-l lg:border-[#E7E5E4] lg:pl-8">
                 {isEditing ? (
                   <div className="space-y-2.5">
                     <textarea
@@ -1518,17 +1216,17 @@ export function PresentationView({
             </button>
             <button
               type="button"
-              onClick={() => scrollToId('pres-human')}
-              className="hover:text-[#141413] transition-colors cursor-pointer"
-            >
-              Human Care
-            </button>
-            <button
-              type="button"
               onClick={() => scrollToId('pres-menu')}
               className="hover:text-[#141413] transition-colors cursor-pointer"
             >
               Menu
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToId('pres-human')}
+              className="hover:text-[#141413] transition-colors cursor-pointer"
+            >
+              Core Principles
             </button>
             <button
               type="button"

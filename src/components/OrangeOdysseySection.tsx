@@ -379,7 +379,7 @@ export function OrangeOdysseySection({ terminal }: OrangeOdysseySectionProps) {
                         <div>
                           <p className="text-[11px] font-medium text-[#78716C]">Est. CapEx</p>
                           <p className="tabular-nums-mono text-lg sm:text-xl font-bold text-[#141413]">
-                            ₹15L
+                            ₹18.5L
                           </p>
                         </div>
                       </motion.div>

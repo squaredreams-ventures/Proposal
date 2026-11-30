@@ -3,8 +3,8 @@ import { Menu, X } from 'lucide-react';
 import { CitraahaLogo } from './CitraahaLogo';
 
 const NAV_LINKS = [
-  { id: 'story', label: 'Story' },
   { id: 'menu', label: 'Menu' },
+  { id: 'story', label: 'Principles' },
   { id: 'financials', label: 'Financials' },
   { id: 'airports', label: 'For Airports' },
 ];
