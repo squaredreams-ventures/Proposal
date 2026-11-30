@@ -1,0 +1,6 @@
+{
+  "name": "Citraaha",
+  "description": "Pure Orange. Zero Secrets. Squeezed in 30 Seconds. Brand and airport partnership showcase for Citraaha cold-pressed Valencia orange juice kiosks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

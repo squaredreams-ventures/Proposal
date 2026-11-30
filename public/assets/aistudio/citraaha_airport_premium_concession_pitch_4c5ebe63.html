@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citraaha: — Airport &amp; Premium Concession Pitch</title>
+
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            obsidian: '#0A0908',
+            espresso: '#12100E',
+            ivory: '#FAF6F0',
+            stonewarm: '#B5ABA0',
+            valencia: {
+              400: '#FF9D42',
+              500: '#F58220',
+              600: '#D96B0C',
+            },
+            botanical: {
+              400: '#4ADE80',
+              500: '#34A872',
+              600: '#2D6A4F',
+            },
+          },
+          boxShadow: {
+            citrus: '0 0 28px rgba(245, 130, 32, 0.28)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Dark Obsidian Luxury Palette */
+    html, body {
+      background-color: #0A0908;
+      color: #FAF6F0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Tangerine Radial Glows */
+    .glow-tangerine {
+      background: radial-gradient(circle, rgba(245, 130, 32, 0.14) 0%, rgba(245, 130, 32, 0.04) 45%, rgba(10, 9, 8, 0) 72%);
+    }
+
+    .glow-emerald {
+      background: radial-gradient(circle, rgba(52, 168, 114, 0.12) 0%, rgba(10, 9, 8, 0) 70%);
+    }
+
+    /* Glass Sticky Navbar */
+    .glass-nav {
+      background: rgba(10, 9, 8, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Subtle Logo Glow */
+    .logo-glow {
+      filter: drop-shadow(0 0 14px rgba(245, 130, 32, 0.22));
+    }
+
+    /* Floating SVG Drop Shadows */
+    .svg-hero-shadow {
+      filter: drop-shadow(0 28px 44px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 36px rgba(245, 130, 32, 0.16));
+    }
+    .svg-variant-shadow {
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.55));
+    }
+
+    /* Sleek Pill Surface */
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Custom Citrus Range Slider */
+    input[type="range"].citrus-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(245, 130, 32, 0.85) 0%, rgba(255, 255, 255, 0.14) 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].citrus-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #F58220;
+      border: 3px solid #FAF6F0;
+      box-shadow: 0 0 18px rgba(245, 130, 32, 0.55);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].citrus-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].citrus-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #F58220;
+      border: 3px solid #FAF6F0;
+      box-shadow: 0 0 18px rgba(245, 130, 32, 0.55);
+      transition: transform 0.15s ease;
+    }
+
+    /* Subtle Reveal Animation (Visible by default; enhanced only when JS adds .reveal-init) */
+    .reveal-item {
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal-init .reveal-item:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Print / Export PDF Styling */
+    @media print {
+      #citrus-canvas,
+      header,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #0A0908 !important;
+        color: #FAF6F0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      section {
+        page-break-inside: avoid;
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-ivory font-sans selection:bg-valencia-500 selection:text-obsidian">
+
+  <!-- Full-Viewport Fixed Ambient Citrus Particle Canvas -->
+  <canvas id="citrus-canvas" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- 1. Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+
+      <!-- Official Citraaha: Inline SVG Logo (34px height, generous spacing, zero overlap) -->
+      <a href="#hero" class="inline-flex items-center shrink-0 logo-glow focus:outline-none group" aria-label="Citraaha: Home">
+        <svg viewBox="0 0 420 96" preserveAspectRatio="xMidYMid meet" class="h-[34px] w-auto transition-transform duration-200 group-hover:scale-[1.03]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Citraaha: Official Logo">
+          <!-- Left Vibrant Tangerine Droplet Emblem -->
+          <g fill="#F58220">
+            <!-- Upper Teardrop Peak -->
+            <path d="M40 6 L12 45 C17 44.5 22 47.5 24 52 L40 29 L56 52 C58 47.5 63 44.5 68 45 L40 6 Z" />
+            <!-- Lower Droplet Bowl with Clean Symmetrical Side Gaps -->
+            <path d="M10 49 C5.5 57 4 65 6 73 C10 86 24 93 40 93 C56 93 70 86 74 73 C76 65 74.5 57 70 49 C65 48.5 61 51.5 59.5 56 C61 61 61 66 59.5 70 C56.5 77 49 81 40 81 C31 81 23.5 77 20.5 70 C19 66 19 61 20.5 56 C19 51.5 15 48.5 10 49 Z" />
+            <!-- Two Centered Vertical Dots Inside Bowl -->
+            <circle cx="40" cy="54" r="4.5" />
+            <circle cx="40" cy="69" r="4.5" />
+          </g>
+          <!-- Rounded Geometric Wordmark "Citraaha:" with Generous Letter & Colon Separation -->
+          <g fill="#F58220">
+            <!-- C -->
+            <path d="M128 30 C112 28 99 39 99 56 C99 73 112 84 128 82 L127 69 C118 70 112 64 112 56 C112 48 118 42 127 43 L128 30 Z" />
+            <!-- i -->
+            <circle cx="142" cy="37" r="6" />
+            <rect x="136" y="47" width="12" height="34" rx="2.5" />
+            <!-- t -->
+            <path d="M161 31 L173 31 L173 44 L181 44 L181 54 L173 54 L173 67 C173 70 175 71 179 71 L181 71 L181 81 C176 82 170 82 166 79 C162 76 161 71 161 65 L161 54 L155 54 L155 44 L161 44 Z" />
+            <!-- r -->
+            <path d="M189 45 L200 45 L200 51 C203 46 208 44 214 45 L212 57 C206 56 201 58 201 65 L201 81 L189 81 Z" />
+            <!-- a (1) -->
+            <path d="M238 44 C231 44 225 45 220 47 L222 57 C227 55 232 54 237 54 C242 54 244 56 244 59 L234 60 C223 61 218 66 218 73 C218 79 223 83 231 83 C237 83 241 81 244 77 L244 81 L256 81 L256 60 C256 49 249 44 238 44 Z M244 69 C242 72 239 74 235 74 C231 74 229 72 229 70 C229 68 231 66 236 66 L244 65 Z" />
+            <!-- a (2) -->
+            <path d="M284 44 C277 44 271 45 266 47 L268 57 C273 55 278 54 283 54 C288 54 290 56 290 59 L280 60 C269 61 264 66 264 73 C264 79 269 83 277 83 C283 83 287 81 290 77 L290 81 L302 81 L302 60 C302 49 295 44 284 44 Z M290 69 C288 72 285 74 281 74 C277 74 275 72 275 70 C275 68 277 66 282 66 L290 65 Z" />
+            <!-- h -->
+            <path d="M312 29 L324 29 L324 49 C327 46 331 44 336 44 C344 44 349 49 349 59 L349 81 L337 81 L337 61 C337 57 335 55 331 55 C327 55 324 57 324 62 L324 81 L312 81 Z" />
+            <!-- a (3 — generous gap after h) -->
+            <path d="M379 44 C372 44 366 45 361 47 L363 57 C368 55 373 54 378 54 C383 54 385 56 385 59 L375 60 C364 61 359 66 359 73 C359 79 364 83 372 83 C378 83 382 81 385 77 L385 81 L397 81 L397 60 C397 49 390 44 379 44 Z M385 69 C383 72 380 74 376 74 C372 74 370 72 370 70 C370 68 372 66 377 66 L385 65 Z" />
+            <!-- Colon (:) with clear horizontal breathing room -->
+            <circle cx="411" cy="54" r="4.3" />
+            <circle cx="411" cy="69" r="4.3" />
+          </g>
+        </svg>
+      </a>
+
+      <!-- Desktop Anchor Links -->
+      <nav class="hidden xl:flex items-center gap-6 text-xs font-semibold uppercase tracking-[0.12em] text-stonewarm">
+        <a href="#vision" class="hover:text-ivory transition-colors">Vision</a>
+        <a href="#menu" class="hover:text-ivory transition-colors">Menu</a>
+        <a href="#advantage" class="hover:text-ivory transition-colors">Airport Edge</a>
+        <a href="#funnel" class="hover:text-ivory transition-colors">Demand</a>
+        <a href="#financials" class="hover:text-ivory transition-colors">Financials</a>
+      </nav>
+
+      <!-- Utility Controls: Synced Terminal Toggle + Motion Toggle + Export PDF -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <div class="hidden sm:inline-flex items-center p-0.5 rounded-full glass-pill" role="group" aria-label="Select airport terminal pricing">
+          <button type="button" data-terminal="domestic" class="terminal-toggle-btn px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wide transition-all cursor-pointer bg-valencia-500 text-obsidian shadow-citrus">
+            Domestic
+          </button>
+          <button type="button" data-terminal="international" class="terminal-toggle-btn px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wide transition-all cursor-pointer text-stonewarm hover:text-ivory">
+            International (+₹100)
+          </button>
+        </div>
+        <button id="motion-toggle" type="button" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full glass-pill text-xs font-semibold text-stonewarm hover:text-ivory hover:border-valencia-500/40 transition-all cursor-pointer" aria-pressed="true">
+          Motion: <span id="motion-state" class="text-valencia-400">On</span>
+        </button>
+        <button id="export-pdf-btn" type="button" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-valencia-500 hover:bg-valencia-400 text-obsidian text-xs font-extrabold tracking-wide transition-all shadow-citrus cursor-pointer">
+          Export PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- 2. Full-Viewport Parallax Hero Section -->
+    <section id="hero" class="relative min-h-[88vh] flex items-center py-16 sm:py-24 overflow-hidden">
+      <!-- Ambient Background Glow -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-[540px] h-[540px] rounded-full glow-tangerine"></div>
+      <div class="pointer-events-none absolute bottom-0 left-1/4 w-[420px] h-[420px] rounded-full glow-emerald opacity-70"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-7 flex flex-col items-start">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-[11px] font-bold uppercase tracking-[0.16em] text-valencia-400 mb-6">
+              <span class="w-1.5 h-1.5 rounded-full bg-valencia-500"></span>
+              Airport Departure Gate Concession Pitch
+            </span>
+
+            <!-- Official Citraaha: Hero Logo Lockup (60px height) -->
+            <div class="mb-6 logo-glow">
+              <svg viewBox="0 0 420 96" preserveAspectRatio="xMidYMid meet" class="h-[52px] sm:h-[60px] w-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Citraaha:">
+                <g fill="#F58220">
+                  <path d="M40 6 L12 45 C17 44.5 22 47.5 24 52 L40 29 L56 52 C58 47.5 63 44.5 68 45 L40 6 Z" />
+                  <path d="M10 49 C5.5 57 4 65 6 73 C10 86 24 93 40 93 C56 93 70 86 74 73 C76 65 74.5 57 70 49 C65 48.5 61 51.5 59.5 56 C61 61 61 66 59.5 70 C56.5 77 49 81 40 81 C31 81 23.5 77 20.5 70 C19 66 19 61 20.5 56 C19 51.5 15 48.5 10 49 Z" />
+                  <circle cx="40" cy="54" r="4.5" />
+                  <circle cx="40" cy="69" r="4.5" />
+                  <path d="M128 30 C112 28 99 39 99 56 C99 73 112 84 128 82 L127 69 C118 70 112 64 112 56 C112 48 118 42 127 43 L128 30 Z" />
+                  <circle cx="142" cy="37" r="6" />
+                  <rect x="136" y="47" width="12" height="34" rx="2.5" />
+                  <path d="M161 31 L173 31 L173 44 L181 44 L181 54 L173 54 L173 67 C173 70 175 71 179 71 L181 71 L181 81 C176 82 170 82 166 79 C162 76 161 71 161 65 L161 54 L155 54 L155 44 L161 44 Z" />
+                  <path d="M189 45 L200 45 L200 51 C203 46 208 44 214 45 L212 57 C206 56 201 58 201 65 L201 81 L189 81 Z" />
+                  <path d="M238 44 C231 44 225 45 220 47 L222 57 C227 55 232 54 237 54 C242 54 244 56 244 59 L234 60 C223 61 218 66 218 73 C218 79 223 83 231 83 C237 83 241 81 244 77 L244 81 L256 81 L256 60 C256 49 249 44 238 44 Z M244 69 C242 72 239 74 235 74 C231 74 229 72 229 70 C229 68 231 66 236 66 L244 65 Z" />
+                  <path d="M284 44 C277 44 271 45 266 47 L268 57 C273 55 278 54 283 54 C288 54 290 56 290 59 L280 60 C269 61 264 66 264 73 C264 79 269 83 277 83 C283 83 287 81 290 77 L290 81 L302 81 L302 60 C302 49 295 44 284 44 Z M290 69 C288 72 285 74 281 74 C277 74 275 72 275 70 C275 68 277 66 282 66 L290 65 Z" />
+                  <path d="M312 29 L324 29 L324 49 C327 46 331 44 336 44 C344 44 349 49 349 59 L349 81 L337 81 L337 61 C337 57 335 55 331 55 C327 55 324 57 324 62 L324 81 L312 81 Z" />
+                  <path d="M379 44 C372 44 366 45 361 47 L363 57 C368 55 373 54 378 54 C383 54 385 56 385 59 L375 60 C364 61 359 66 359 73 C359 79 364 83 372 83 C378 83 382 81 385 77 L385 81 L397 81 L397 60 C397 49 390 44 379 44 Z M385 69 C383 72 380 74 376 74 C372 74 370 72 370 70 C370 68 372 66 377 66 L385 65 Z" />
+                  <circle cx="411" cy="54" r="4.3" />
+                  <circle cx="411" cy="69" r="4.3" />
+                </g>
+              </svg>
+            </div>
+
+            <h1 class="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl text-ivory leading-[1.08] tracking-tight mb-6">
+              Pure Valencia Oranges. Pressed Live. <span class="text-valencia-400">Zero Hidden Drama.</span>
+            </h1>
+
+            <!-- Hero KPI Strip (4 Dynamic Readouts, Open Editorial, Hairline Dividers) -->
+            <div class="w-full pt-6 border-t border-white/[0.08] grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm mb-1">Entry Price</p>
+                <p id="hero-entry-price" class="text-2xl sm:text-3xl font-extrabold text-valencia-400 tabular-nums">₹324</p>
+              </div>
+              <div class="sm:border-l sm:border-white/[0.08] sm:pl-6">
+                <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm mb-1">Break-Even</p>
+                <p id="hero-breakeven" class="text-2xl sm:text-3xl font-extrabold text-ivory tabular-nums">38.6 <span class="text-xs font-semibold text-stonewarm">cups/day</span></p>
+              </div>
+              <div class="sm:border-l sm:border-white/[0.08] sm:pl-6">
+                <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm mb-1">Payback @ 90/Day</p>
+                <p id="hero-payback" class="text-2xl sm:text-3xl font-extrabold text-botanical-400 tabular-nums">4.1 <span class="text-xs font-semibold text-stonewarm">mos</span></p>
+              </div>
+              <div class="sm:border-l sm:border-white/[0.08] sm:pl-6">
+                <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm mb-1">Est. CapEx</p>
+                <p class="text-2xl sm:text-3xl font-extrabold text-ivory tabular-nums">₹15,00,000</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Parallax Transparent-Background Hero Illustration -->
+          <div class="lg:col-span-5 flex justify-center relative">
+            <div class="pointer-events-none absolute inset-0 m-auto w-72 h-72 sm:w-96 sm:h-96 rounded-full glow-tangerine"></div>
+            <div id="hero-parallax-target" class="relative w-full max-w-[440px] transition-transform duration-150 ease-out will-change-transform">
+              <svg viewBox="0 0 460 440" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto svg-hero-shadow overflow-visible" role="img" aria-label="Cold-pressed Valencia orange juice glass with dynamic splashes, halved orange, and emerald leaves">
+                <defs>
+                  <linearGradient id="heroJuiceGrad" x1="170" y1="115" x2="290" y2="365" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFD166" />
+                    <stop offset="45%" stop-color="#F58220" />
+                    <stop offset="100%" stop-color="#C84B00" />
+                  </linearGradient>
+                  <linearGradient id="splashGrad" x1="140" y1="40" x2="330" y2="190" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFE082" />
+                    <stop offset="60%" stop-color="#F58220" />
+                    <stop offset="100%" stop-color="#D95300" />
+                  </linearGradient>
+                  <radialGradient id="orangeRindGrad" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#FFB326" />
+                    <stop offset="65%" stop-color="#F58220" />
+                    <stop offset="100%" stop-color="#B84200" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Dark Emerald Citrus Leaves Behind Glass -->
+                <path d="M168 175 C118 148, 86 106, 108 76 C138 82, 170 124, 168 175 Z" fill="#2D6A4F" />
+                <path d="M166 172 C142 138, 122 108, 110 80" stroke="#95D5B2" stroke-width="1.8" stroke-linecap="round" opacity="0.72" />
+                <path d="M294 252 C342 222, 384 228, 392 254 C366 280, 326 278, 294 252 Z" fill="#1F523B" />
+                <path d="M296 252 C330 248, 360 250, 388 254" stroke="#74C69D" stroke-width="1.6" stroke-linecap="round" opacity="0.65" />
+
+                <!-- Dynamic Mid-Air Liquid Splashes -->
+                <path d="M166 132 C136 96, 128 58, 152 46 C166 40, 176 64, 174 88 C178 106, 186 118, 198 126 Z" fill="url(#splashGrad)" opacity="0.92" />
+                <path d="M286 130 C318 98, 340 68, 320 48 C306 36, 288 54, 284 82 C278 102, 270 116, 258 124 Z" fill="url(#splashGrad)" opacity="0.92" />
+                <path d="M214 116 C210 82, 224 44, 238 50 C248 56, 240 88, 236 116 Z" fill="#FFD166" opacity="0.88" />
+                <!-- Floating Juice Droplets -->
+                <circle cx="122" cy="54" r="7" fill="#FF9D42" />
+                <circle cx="102" cy="84" r="4.5" fill="#FFD166" />
+                <circle cx="348" cy="58" r="8" fill="#F58220" />
+                <circle cx="368" cy="96" r="5" fill="#FFD166" />
+                <circle cx="246" cy="28" r="5.5" fill="#FF9D42" />
+
+                <!-- Crystal-Clear Glass Rim -->
+                <ellipse cx="230" cy="108" rx="76" ry="15" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.68" stroke-width="2.2" />
+
+                <!-- Cold-Pressed Valencia Juice Body -->
+                <path d="M160 144 C184 154, 276 154, 300 144 L283 356 C280 370, 258 378, 230 378 C202 378, 180 370, 177 356 Z" fill="url(#heroJuiceGrad)" />
+                <ellipse cx="230" cy="144" rx="70" ry="13" fill="#FFD166" />
+                <ellipse cx="222" cy="142" rx="46" ry="7" fill="#FFF3B0" fill-opacity="0.65" />
+
+                <!-- Glass Outer Silhouette & Specular Highlights -->
+                <path d="M154 108 L173 360 C176 376, 198 386, 230 386 C262 386, 284 376, 287 360 L306 108" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2.4" />
+                <path d="M170 128 L184 348" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.62" />
+                <path d="M288 144 L276 336" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.32" />
+
+                <!-- Whole Valencia Orange (Bottom Left) -->
+                <circle cx="118" cy="342" r="54" fill="url(#orangeRindGrad)" />
+                <ellipse cx="102" cy="320" rx="18" ry="9" transform="rotate(-32 102 320)" fill="#FFF3B0" opacity="0.4" />
+                <circle cx="134" cy="296" r="4.5" fill="#2D6A4F" />
+
+                <!-- Halved Valencia Orange Showing Juicy Segments (Bottom Right) -->
+                <g transform="translate(336, 344) rotate(-14)">
+                  <circle cx="0" cy="0" r="58" fill="url(#orangeRindGrad)" />
+                  <circle cx="0" cy="0" r="50" fill="#FAF6F0" />
+                  <circle cx="0" cy="0" r="45" fill="#F58220" />
+                  <g stroke="#FAF6F0" stroke-width="3" stroke-linecap="round">
+                    <line x1="0" y1="-45" x2="0" y2="45" />
+                    <line x1="-45" y1="0" x2="45" y2="0" />
+                    <line x1="-32" y1="-32" x2="32" y2="32" />
+                    <line x1="32" y1="-32" x2="-32" y2="32" />
+                  </g>
+                  <circle cx="0" cy="0" r="7" fill="#FAF6F0" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Vision & Mission + 4 Core Brand Pillars -->
+    <section id="vision" class="py-20 sm:py-28 border-t border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Open Two-Column Vision & Mission (No Heavy Boxes) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 pb-20 border-b border-white/[0.08] reveal-item">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-valencia-400 mb-4">Our Mission</p>
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ivory leading-snug">
+              To serve the cleanest, freshest cold-pressed orange juice on the spot—sourcing premier global oranges, washing every peel thoroughly, and pressing live with zero added sugar and zero preservatives.
+            </h2>
+          </div>
+          <div class="md:border-l md:border-white/[0.08] md:pl-16">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-botanical-400 mb-4">Our Vision</p>
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ivory leading-snug">
+              A world where choosing real, transparent nutrition over artificial drinks is the effortless everyday standard.
+            </h2>
+          </div>
+        </div>
+
+        <!-- 4 Core Brand Pillars (Horizontal Editorial Strip) -->
+        <div class="pt-16 reveal-item">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-stonewarm mb-10">Four Core Brand Pillars</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-0 lg:divide-x lg:divide-white/[0.08]">
+            <div class="lg:pr-8">
+              <span class="text-xs font-extrabold text-valencia-400 tabular-nums">01</span>
+              <h3 class="font-serif font-bold text-xl text-ivory mt-2 mb-2.5">Radical Transparency</h3>
+              <p class="text-sm text-stonewarm leading-relaxed">
+                Nothing happens behind closed doors. Every Valencia orange is pressed live in full view of the traveler.
+              </p>
+            </div>
+            <div class="lg:px-8">
+              <span class="text-xs font-extrabold text-valencia-400 tabular-nums">02</span>
+              <h3 class="font-serif font-bold text-xl text-ivory mt-2 mb-2.5">Uncompromising Purity</h3>
+              <p class="text-sm text-stonewarm leading-relaxed">
+                Thorough outer-peel wash before every squeeze—strictly zero added sugar, zero concentrates, zero preservatives.
+              </p>
+            </div>
+            <div class="lg:px-8">
+              <span class="text-xs font-extrabold text-valencia-400 tabular-nums">03</span>
+              <h3 class="font-serif font-bold text-xl text-ivory mt-2 mb-2.5">Global Quality, Pressed Live</h3>
+              <p class="text-sm text-stonewarm leading-relaxed">
+                Imported Valencia oranges cold-pressed to order so every cup delivers peak vitamin C and bright natural flavor.
+              </p>
+            </div>
+            <div class="lg:pl-8">
+              <span class="text-xs font-extrabold text-valencia-400 tabular-nums">04</span>
+              <h3 class="font-serif font-bold text-xl text-ivory mt-2 mb-2.5">Purposeful Nutrition</h3>
+              <p class="text-sm text-stonewarm leading-relaxed">
+                Curated functional add-ons—soaked chia, basil seeds, fresh ginger, and mineral salt—built for clean cabin hydration.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. Compact Horizontal 3-Product Strip (Single Row) -->
+    <section id="menu" class="py-20 sm:py-28 border-t border-white/[0.08] bg-espresso/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header with Domestic / International Terminal Switcher -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal-item">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-valencia-400 mb-3">Signature Menu Lineup</p>
+            <h2 class="font-serif font-bold text-3xl sm:text-4xl text-ivory">Three Focused Cold-Pressed Variants</h2>
+          </div>
+
+          <div class="flex flex-col sm:items-end gap-3">
+            <!-- Domestic / International Terminal Toggle -->
+            <div class="inline-flex items-center p-1 rounded-full glass-pill self-start lg:self-end" role="group" aria-label="Select airport terminal pricing">
+              <button type="button" data-terminal="domestic" class="terminal-toggle-btn px-4 py-2 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer bg-valencia-500 text-obsidian shadow-citrus">
+                Domestic Terminal
+              </button>
+              <button type="button" data-terminal="international" class="terminal-toggle-btn px-4 py-2 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer text-stonewarm hover:text-ivory">
+                International (+₹100)
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-stonewarm max-w-md lg:text-right">
+              Pressed live to order from imported Valencia oranges. Zero added sugar, zero preservatives.
+            </p>
+          </div>
+        </div>
+
+        <!-- Single Compact Horizontal 3-Column Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-0 md:divide-x md:divide-white/[0.08] items-start reveal-item">
+
+          <!-- Variant 1: Pure Squeeze (250 ml) -->
+          <div class="md:px-6 lg:px-8 flex flex-col items-center text-center">
+            <div class="relative w-full flex justify-center mb-5">
+              <div class="pointer-events-none absolute inset-0 m-auto w-36 h-36 rounded-full glow-tangerine"></div>
+              <svg viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-40 w-auto svg-variant-shadow overflow-visible relative" role="img" aria-label="Pure Squeeze 250 ml cold-pressed orange juice">
+                <defs>
+                  <linearGradient id="p1Juice" x1="135" y1="84" x2="225" y2="265" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFD166" />
+                    <stop offset="50%" stop-color="#F58220" />
+                    <stop offset="100%" stop-color="#C84B00" />
+                  </linearGradient>
+                  <radialGradient id="p1Rind" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#FFB020" />
+                    <stop offset="100%" stop-color="#C84B00" />
+                  </radialGradient>
+                </defs>
+                <ellipse cx="180" cy="70" rx="54" ry="11" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2" />
+                <path d="M130 102 C148 110, 212 110, 230 102 L218 260 C216 270, 200 276, 180 276 C160 276, 144 270, 142 260 Z" fill="url(#p1Juice)" />
+                <ellipse cx="180" cy="102" rx="50" ry="9" fill="#FFD166" />
+                <path d="M126 70 L139 262 C141 274, 158 281, 180 281 C202 281, 219 274, 221 262 L234 70" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.2" />
+                <path d="M138 86 L148 254" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.65" />
+                <!-- Orange Slice -->
+                <g transform="translate(262, 244) rotate(-14)">
+                  <circle cx="0" cy="0" r="42" fill="url(#p1Rind)" />
+                  <circle cx="0" cy="0" r="36" fill="#FAF6F0" />
+                  <circle cx="0" cy="0" r="32" fill="#F58220" />
+                  <g stroke="#FAF6F0" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="0" y1="-32" x2="0" y2="32" />
+                    <line x1="-32" y1="0" x2="32" y2="0" />
+                    <line x1="-22" y1="-22" x2="22" y2="22" />
+                    <line x1="22" y1="-22" x2="-22" y2="22" />
+                  </g>
+                  <circle cx="0" cy="0" r="5" fill="#FAF6F0" />
+                </g>
+              </svg>
+            </div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-valencia-400 leading-normal mb-2">#1 Flagship • 55% Mix</p>
+            <h3 class="font-serif font-bold text-2xl text-ivory leading-tight mb-3">Pure Squeeze</h3>
+            <div class="mb-5 tabular-nums flex flex-col items-center gap-1.5">
+              <div class="flex items-baseline justify-center gap-1.5 leading-none">
+                <span id="price-v1" class="text-3xl font-extrabold text-valencia-400">₹324</span>
+                <span class="text-xs font-semibold text-stonewarm whitespace-nowrap">/ 250 ml</span>
+              </div>
+              <span id="alt-price-v1" class="text-xs font-medium text-stonewarm/80 leading-normal">International: ₹424</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2">
+              <span class="px-3.5 py-1.5 rounded-full bg-valencia-500/15 border border-valencia-500/30 text-valencia-400 text-xs font-semibold whitespace-nowrap">100% Cold-Pressed</span>
+              <span class="px-3.5 py-1.5 rounded-full glass-pill text-ivory text-xs font-semibold whitespace-nowrap">Zero Added Sugar</span>
+            </div>
+          </div>
+
+          <!-- Variant 2: Chia & Basil Spark (300 ml) -->
+          <div class="md:px-6 lg:px-8 flex flex-col items-center text-center">
+            <div class="relative w-full flex justify-center mb-5">
+              <div class="pointer-events-none absolute inset-0 m-auto w-36 h-36 rounded-full glow-emerald"></div>
+              <svg viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-40 w-auto svg-variant-shadow overflow-visible relative" role="img" aria-label="Chia and Basil Spark 300 ml orange juice with hydrated chia and basil seeds">
+                <defs>
+                  <linearGradient id="p2Juice" x1="130" y1="70" x2="230" y2="275" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFD166" />
+                    <stop offset="50%" stop-color="#F58220" />
+                    <stop offset="100%" stop-color="#C84B00" />
+                  </linearGradient>
+                </defs>
+                <!-- Basil Leaf -->
+                <path d="M128 142 C92 126, 70 98, 84 76 C108 80, 128 108, 128 142 Z" fill="#34A872" />
+                <ellipse cx="180" cy="58" rx="58" ry="11.5" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2" />
+                <path d="M126 90 C146 98, 214 98, 234 90 L220 264 C218 274, 200 280, 180 280 C160 280, 142 274, 140 264 Z" fill="url(#p2Juice)" />
+                <ellipse cx="180" cy="90" rx="54" ry="10" fill="#FFD166" />
+                <!-- Suspended Hydrated Chia & Gel-Coated Basil Seeds -->
+                <g>
+                  <circle cx="158" cy="138" r="7.5" fill="#E0F2FE" fill-opacity="0.65" />
+                  <ellipse cx="158" cy="138" rx="3.2" ry="2" transform="rotate(-20 158 138)" fill="#0A0908" />
+                  <circle cx="204" cy="162" r="8" fill="#E0F2FE" fill-opacity="0.65" />
+                  <ellipse cx="204" cy="162" rx="3.4" ry="2.1" transform="rotate(24 204 162)" fill="#0A0908" />
+                  <circle cx="168" cy="202" r="7.5" fill="#E0F2FE" fill-opacity="0.65" />
+                  <ellipse cx="168" cy="202" rx="3.2" ry="2" transform="rotate(14 168 202)" fill="#0A0908" />
+                  <circle cx="198" cy="232" r="8" fill="#E0F2FE" fill-opacity="0.65" />
+                  <ellipse cx="198" cy="232" rx="3.4" ry="2.1" transform="rotate(-28 198 232)" fill="#0A0908" />
+                  <ellipse cx="184" cy="126" rx="2.6" ry="1.7" transform="rotate(-15 184 126)" fill="#1C1917" />
+                  <ellipse cx="152" cy="174" rx="2.6" ry="1.7" transform="rotate(30 152 174)" fill="#1C1917" />
+                  <ellipse cx="212" cy="196" rx="2.6" ry="1.7" transform="rotate(-35 212 196)" fill="#1C1917" />
+                  <ellipse cx="178" cy="226" rx="2.6" ry="1.7" transform="rotate(-18 178 226)" fill="#1C1917" />
+                </g>
+                <path d="M122 58 L137 266 C139 278, 156 285, 180 285 C204 285, 221 278, 223 266 L238 58" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.2" />
+                <path d="M135 76 L147 258" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity="0.65" />
+              </svg>
+            </div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-botanical-400 leading-normal mb-2">#2 Hydration • 27.5% Mix</p>
+            <h3 class="font-serif font-bold text-2xl text-ivory leading-tight mb-3">Chia &amp; Basil Spark</h3>
+            <div class="mb-5 tabular-nums flex flex-col items-center gap-1.5">
+              <div class="flex items-baseline justify-center gap-1.5 leading-none">
+                <span id="price-v2" class="text-3xl font-extrabold text-ivory">₹369</span>
+                <span class="text-xs font-semibold text-stonewarm whitespace-nowrap">/ 300 ml</span>
+              </div>
+              <span id="alt-price-v2" class="text-xs font-medium text-stonewarm/80 leading-normal">International: ₹469</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2">
+              <span class="px-3.5 py-1.5 rounded-full bg-botanical-500/15 border border-botanical-500/30 text-botanical-400 text-xs font-semibold whitespace-nowrap">Soaked Chia &amp; Basil</span>
+              <span class="px-3.5 py-1.5 rounded-full glass-pill text-ivory text-xs font-semibold whitespace-nowrap">Steady Energy</span>
+            </div>
+          </div>
+
+          <!-- Variant 3: Ginger Zest & Salt (300 ml) -->
+          <div class="md:px-6 lg:px-8 flex flex-col items-center text-center">
+            <div class="relative w-full flex justify-center mb-5">
+              <div class="pointer-events-none absolute inset-0 m-auto w-36 h-36 rounded-full glow-tangerine"></div>
+              <svg viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-40 w-auto svg-variant-shadow overflow-visible relative" role="img" aria-label="Ginger Zest and Salt 300 ml orange juice with ginger slices, mineral salt crystals, and orange twist">
+                <defs>
+                  <linearGradient id="p3Juice" x1="130" y1="70" x2="230" y2="275" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFD166" />
+                    <stop offset="50%" stop-color="#F58220" />
+                    <stop offset="100%" stop-color="#B84200" />
+                  </linearGradient>
+                  <linearGradient id="p3Ginger" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FEF08A" />
+                    <stop offset="100%" stop-color="#F59E0B" />
+                  </linearGradient>
+                </defs>
+                <!-- Orange Zest Twist -->
+                <path d="M224 64 C246 44, 272 52, 268 72 C264 92, 238 92, 248 110 C256 126, 280 122, 284 106" stroke="#F58220" stroke-width="7" stroke-linecap="round" />
+                <ellipse cx="180" cy="58" rx="58" ry="11.5" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2" />
+                <path d="M126 90 C146 98, 214 98, 234 90 L220 264 C218 274, 200 280, 180 280 C160 280, 142 274, 140 264 Z" fill="url(#p3Juice)" />
+                <ellipse cx="180" cy="90" rx="54" ry="10" fill="#FFD166" />
+                <path d="M122 58 L137 266 C139 278, 156 285, 180 285 C204 285, 221 278, 223 266 L238 58" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.2" />
+                <path d="M135 76 L147 258" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity="0.65" />
+                <!-- Golden Fresh Ginger Slices -->
+                <g transform="translate(96, 246)">
+                  <ellipse cx="16" cy="-12" rx="24" ry="17" transform="rotate(20 16 -12)" fill="#D97706" />
+                  <ellipse cx="16" cy="-12" rx="20" ry="13.5" transform="rotate(20 16 -12)" fill="url(#p3Ginger)" />
+                  <ellipse cx="-6" cy="8" rx="28" ry="20" transform="rotate(-16 -6 8)" fill="#B45309" />
+                  <ellipse cx="-6" cy="8" rx="23.5" ry="16" transform="rotate(-16 -6 8)" fill="url(#p3Ginger)" />
+                </g>
+                <!-- White Mineral Salt Crystals -->
+                <g transform="translate(256, 246)">
+                  <polygon points="0,-14 12,-5 8,10 -8,10 -12,-5" fill="#FAF6F0" stroke="#FFFFFF" stroke-width="1.2" />
+                  <polygon points="22,4 32,10 28,22 16,22 12,10" fill="#FAF6F0" stroke="#FFFFFF" stroke-width="1.1" />
+                  <polygon points="-18,8 -9,14 -12,24 -22,24 -25,14" fill="#FAF6F0" stroke="#FFFFFF" stroke-width="1.1" />
+                </g>
+              </svg>
+            </div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm leading-normal mb-2">#3 Wellness • 17.5% Mix</p>
+            <h3 class="font-serif font-bold text-2xl text-ivory leading-tight mb-3">Ginger Zest &amp; Salt</h3>
+            <div class="mb-5 tabular-nums flex flex-col items-center gap-1.5">
+              <div class="flex items-baseline justify-center gap-1.5 leading-none">
+                <span id="price-v3" class="text-3xl font-extrabold text-ivory">₹396</span>
+                <span class="text-xs font-semibold text-stonewarm whitespace-nowrap">/ 300 ml</span>
+              </div>
+              <span id="alt-price-v3" class="text-xs font-medium text-stonewarm/80 leading-normal">International: ₹496</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2">
+              <span class="px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold whitespace-nowrap">Fresh Ginger Juice</span>
+              <span class="px-3.5 py-1.5 rounded-full glass-pill text-ivory text-xs font-semibold whitespace-nowrap">Mineral Salt</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Why Citraaha: Wins at Departure Gates -->
+    <section id="advantage" class="py-20 sm:py-28 border-t border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-item">
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-valencia-400 mb-3">Competitive Advantage</p>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-ivory">Why Citraaha: Wins at Departure Gates</h2>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[720px]">
+            <thead>
+              <tr class="border-b border-white/[0.14] text-xs font-bold uppercase tracking-[0.14em] text-stonewarm">
+                <th class="py-4 pr-6">Evaluation Criterion</th>
+                <th class="py-4 px-5 text-valencia-400">Citraaha: Live Kiosk</th>
+                <th class="py-4 px-5">Packaged Juices</th>
+                <th class="py-4 px-5">Airport Cafés</th>
+                <th class="py-4 pl-5">Airport Lounges</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/[0.08] text-sm sm:text-base">
+              <tr>
+                <td class="py-5 pr-6 font-semibold text-ivory">Preparation Transparency</td>
+                <td class="py-5 px-5 font-semibold text-botanical-400">Live Open-Counter Press &amp; Thorough Peel Wash</td>
+                <td class="py-5 px-5 text-stonewarm">Opaque Factory Bottling</td>
+                <td class="py-5 px-5 text-stonewarm">Hidden Back-of-House Prep</td>
+                <td class="py-5 pl-5 text-stonewarm">Pre-Poured Buffet Dispensers</td>
+              </tr>
+              <tr>
+                <td class="py-5 pr-6 font-semibold text-ivory">Service Speed</td>
+                <td class="py-5 px-5 font-semibold text-botanical-400">20–25 Seconds Live Pour</td>
+                <td class="py-5 px-5 text-stonewarm">Grab-and-Go Cooler</td>
+                <td class="py-5 px-5 text-stonewarm">4–7 Minute Espresso Queue</td>
+                <td class="py-5 pl-5 text-stonewarm">Entry Queue + Far From Gate</td>
+              </tr>
+              <tr>
+                <td class="py-5 pr-6 font-semibold text-ivory">Cabin Wellness</td>
+                <td class="py-5 px-5 font-semibold text-botanical-400">Natural Electrolytes + Superfood Seeds</td>
+                <td class="py-5 px-5 text-stonewarm">Dehydrating Sugar / Crash</td>
+                <td class="py-5 px-5 text-stonewarm">Diuretic Caffeine / Heavy Dairy</td>
+                <td class="py-5 pl-5 text-stonewarm">Concentrate Juices</td>
+              </tr>
+              <tr>
+                <td class="py-5 pr-6 font-semibold text-ivory">Price Range</td>
+                <td id="comp-citraaha-range" class="py-5 px-5 font-extrabold text-valencia-400 tabular-nums">₹324–₹396</td>
+                <td class="py-5 px-5 text-stonewarm tabular-nums">₹120–₹220</td>
+                <td class="py-5 px-5 text-stonewarm tabular-nums">₹320–₹480</td>
+                <td class="py-5 pl-5 text-stonewarm tabular-nums">₹1,500+ Entry / Card</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Departure-Gate Persona Funnel & Real-World Validation -->
+    <section id="funnel" class="py-20 sm:py-28 border-t border-white/[0.08] bg-espresso/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-item">
+        <div class="max-w-2xl mb-14">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-valencia-400 mb-3">Departure-Gate Demand Model</p>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-ivory">From Gate Footfall to Daily Cups</h2>
+        </div>
+
+        <!-- Open Horizontal Funnel -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-white/[0.08] pb-14 border-b border-white/[0.08]">
+          <div class="lg:pr-8">
+            <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm">Step 1 • Pier Traffic</span>
+            <p class="text-4xl sm:text-5xl font-extrabold text-ivory mt-2 mb-2 tabular-nums">8,000</p>
+            <p class="text-sm text-stonewarm">Daily departing passengers across gate waves</p>
+          </div>
+          <div class="lg:px-8">
+            <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm">Step 2 • 25% Filter</span>
+            <p class="text-4xl sm:text-5xl font-extrabold text-ivory mt-2 mb-2 tabular-nums">2,000</p>
+            <p class="text-sm text-stonewarm">High spending power &amp; premium brand openness</p>
+          </div>
+          <div class="lg:px-8">
+            <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-botanical-400">Step 3 • 30% Filter</span>
+            <p class="text-4xl sm:text-5xl font-extrabold text-botanical-400 mt-2 mb-2 tabular-nums">600</p>
+            <p class="text-sm text-stonewarm">Health-conscious flyers avoiding pre-flight sugar</p>
+          </div>
+          <div class="lg:pl-8">
+            <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-valencia-400">Step 4 • 12%–25% Capture</span>
+            <p class="text-4xl sm:text-5xl font-extrabold text-valencia-400 mt-2 mb-2 tabular-nums">72–150</p>
+            <p class="text-sm text-stonewarm">Daily cups sold (Base target: 90–108 cups/day)</p>
+          </div>
+        </div>
+
+        <!-- Sleek Real-World Pop-Up Validation Callout -->
+        <div class="pt-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-botanical-400 mb-2">Real-World Product Validation</span>
+            <p class="text-base sm:text-lg text-ivory font-medium max-w-2xl">
+              Sold <span class="text-valencia-400 font-bold">90 cups/day at ₹250</span> across two residential pop-up tests—driven by pure, unadulterated Valencia orange flavor. Airport departure gates solve residential repeat limits with fresh daily passenger waves.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Terminal Pricing, Unit Economics & Live Volume Simulator -->
+    <section id="financials" class="py-20 sm:py-28 border-t border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-item">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-valencia-400 mb-3">Unit Economics &amp; Payback Simulator</p>
+            <h2 class="font-serif font-bold text-3xl sm:text-4xl text-ivory">Definitive Financial Model</h2>
+          </div>
+          <div class="flex flex-col sm:items-end gap-2.5">
+            <div class="inline-flex items-center p-1 rounded-full glass-pill self-start lg:self-end" role="group" aria-label="Select airport terminal financials">
+              <button type="button" data-terminal="domestic" class="terminal-toggle-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer bg-valencia-500 text-obsidian shadow-citrus">
+                Domestic
+              </button>
+              <button type="button" data-terminal="international" class="terminal-toggle-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer text-stonewarm hover:text-ivory">
+                International (+₹100)
+              </button>
+            </div>
+            <p id="fin-pricing-summary" class="text-sm text-stonewarm tabular-nums">
+              Domestic Pricing: <span class="text-ivory font-semibold">₹324</span> (55%) • <span class="text-ivory font-semibold">₹369</span> (27.5%) • <span class="text-ivory font-semibold">₹396</span> (17.5%)
+            </p>
+          </div>
+        </div>
+
+        <!-- Definitive Unit Economics Baseline Strip -->
+        <div class="py-6 mb-12 border-y border-white/[0.08] grid grid-cols-2 lg:grid-cols-5 gap-6">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm mb-1">Weighted Avg Price</p>
+            <p id="unit-avg-price" class="text-2xl font-extrabold text-valencia-400 tabular-nums">₹349</p>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm mb-1">Avg Variable Cost</p>
+            <p class="text-2xl font-extrabold text-ivory tabular-nums">₹113</p>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm mb-1">Avg Contribution</p>
+            <p id="unit-avg-cm" class="text-2xl font-extrabold text-botanical-400 tabular-nums">₹236 <span class="text-xs font-semibold text-stonewarm">/ cup</span></p>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm mb-1">Break-Even Volume</p>
+            <p id="unit-breakeven" class="text-2xl font-extrabold text-ivory tabular-nums">38.6 <span class="text-xs font-semibold text-stonewarm">cups/day</span></p>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm mb-1">Estimated CapEx</p>
+            <p class="text-2xl font-extrabold text-ivory tabular-nums">₹15,00,000</p>
+          </div>
+        </div>
+
+        <!-- Live Daily Volume Slider + Real-Time Readouts -->
+        <div class="pb-14 mb-14 border-b border-white/[0.08]">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+            <div>
+              <h3 class="font-serif font-bold text-2xl text-ivory">Live Daily Volume Simulator</h3>
+              <p class="text-sm text-stonewarm mt-1">Slide to stress-test monthly profit and ₹15,00,000 CapEx payback against ₹2,73,000/mo fixed overhead.</p>
+            </div>
+            <div class="px-5 py-2.5 rounded-full glass-pill text-right shrink-0">
+              <span class="text-xs font-semibold uppercase tracking-wider text-stonewarm mr-2">Simulated Volume</span>
+              <span id="slider-value-display" class="text-2xl font-extrabold text-valencia-400 tabular-nums">90</span>
+              <span class="text-xs font-semibold text-stonewarm ml-1">cups/day</span>
+            </div>
+          </div>
+
+          <div class="mb-8">
+            <div class="flex justify-between text-xs font-semibold text-stonewarm mb-2.5 tabular-nums">
+              <span>45 cups/day</span>
+              <span>60 cups/day</span>
+              <span>90 cups/day</span>
+              <span>108 cups/day</span>
+              <span>150 cups/day</span>
+            </div>
+            <input id="volume-slider" type="range" min="45" max="150" value="90" step="1" class="citrus-slider" aria-label="Simulate daily cup volume" />
+          </div>
+
+          <!-- 4 Live Financial KPIs -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm mb-1">Daily Revenue</p>
+              <p id="kpi-daily-rev" class="text-2xl sm:text-3xl font-extrabold text-ivory tabular-nums">₹31,408</p>
+            </div>
+            <div class="border-l border-white/[0.08] pl-6">
+              <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm mb-1">Monthly Revenue (30d)</p>
+              <p id="kpi-monthly-rev" class="text-2xl sm:text-3xl font-extrabold text-ivory tabular-nums">₹9,42,233</p>
+            </div>
+            <div class="border-l border-white/[0.08] pl-6">
+              <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm mb-1">Monthly Operating Profit</p>
+              <p id="kpi-monthly-profit" class="text-2xl sm:text-3xl font-extrabold text-botanical-400 tabular-nums">₹3,63,863</p>
+            </div>
+            <div class="border-l border-white/[0.08] pl-6">
+              <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-stonewarm mb-1">CapEx Payback (₹15L)</p>
+              <p id="kpi-payback" class="text-2xl sm:text-3xl font-extrabold text-valencia-400 tabular-nums">4.1 <span class="text-sm font-semibold text-stonewarm">mos</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static Exact Scenario Comparison Table + Fixed Cost Breakdown -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+          <!-- Scenario Table -->
+          <div class="lg:col-span-8">
+            <h3 class="font-serif font-bold text-2xl text-ivory mb-6">Scenario Comparison <span id="scenario-terminal-label" class="text-base font-sans font-semibold text-valencia-400 ml-1">(Domestic)</span></h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[560px]">
+                <thead>
+                  <tr class="border-b border-white/[0.14] text-xs font-bold uppercase tracking-[0.14em] text-stonewarm">
+                    <th class="py-3.5 pr-4">Scenario</th>
+                    <th class="py-3.5 px-4 text-right">Daily Revenue</th>
+                    <th class="py-3.5 px-4 text-right">Monthly Revenue</th>
+                    <th class="py-3.5 px-4 text-right">Monthly Profit</th>
+                    <th class="py-3.5 pl-4 text-right">CapEx Payback</th>
+                  </tr>
+                </thead>
+                <tbody id="scenario-table-body" class="divide-y divide-white/[0.08] text-sm sm:text-base tabular-nums">
+                  <!-- Populated dynamically for Domestic & International -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Fixed Overhead & Cost Assumptions -->
+          <div class="lg:col-span-4 lg:border-l lg:border-white/[0.08] lg:pl-10">
+            <h3 class="font-serif font-bold text-2xl text-ivory mb-6">Fixed Cost Baseline</h3>
+            <dl class="space-y-4 text-sm">
+              <div class="flex justify-between pb-3 border-b border-white/[0.08]">
+                <dt class="text-stonewarm">Airport Rent (80 sq ft @ ₹2,600)</dt>
+                <dd class="font-bold text-ivory tabular-nums">₹2,08,000</dd>
+              </div>
+              <div class="flex justify-between pb-3 border-b border-white/[0.08]">
+                <dt class="text-stonewarm">Staff Payroll (2 × ₹25,000)</dt>
+                <dd class="font-bold text-ivory tabular-nums">₹50,000</dd>
+              </div>
+              <div class="flex justify-between pb-3 border-b border-white/[0.08]">
+                <dt class="text-stonewarm">Utilities &amp; Maintenance</dt>
+                <dd class="font-bold text-ivory tabular-nums">₹15,000</dd>
+              </div>
+              <div class="flex justify-between pt-1">
+                <dt class="font-bold text-valencia-400">Total Monthly Fixed Overhead</dt>
+                <dd class="font-extrabold text-valencia-400 tabular-nums">₹2,73,000</dd>
+              </div>
+              <div class="flex justify-between text-xs text-stonewarm pt-2">
+                <dt>Daily Fixed Overhead (30-day)</dt>
+                <dd class="font-semibold text-ivory tabular-nums">₹9,100 / day</dd>
+              </div>
+              <div class="flex justify-between text-xs text-stonewarm">
+                <dt>Estimated Startup CapEx</dt>
+                <dd class="font-semibold text-ivory tabular-nums">₹15,00,000</dd>
+              </div>
+            </dl>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 8. Clean Dark Luxury Footer with Official Citraaha: Logo -->
+  <footer class="relative z-10 border-t border-white/[0.08] bg-obsidian py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+        <svg viewBox="0 0 420 96" preserveAspectRatio="xMidYMid meet" class="h-[34px] w-auto logo-glow" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Citraaha:">
+          <g fill="#F58220">
+            <path d="M40 6 L12 45 C17 44.5 22 47.5 24 52 L40 29 L56 52 C58 47.5 63 44.5 68 45 L40 6 Z" />
+            <path d="M10 49 C5.5 57 4 65 6 73 C10 86 24 93 40 93 C56 93 70 86 74 73 C76 65 74.5 57 70 49 C65 48.5 61 51.5 59.5 56 C61 61 61 66 59.5 70 C56.5 77 49 81 40 81 C31 81 23.5 77 20.5 70 C19 66 19 61 20.5 56 C19 51.5 15 48.5 10 49 Z" />
+            <circle cx="40" cy="54" r="4.5" />
+            <circle cx="40" cy="69" r="4.5" />
+            <path d="M128 30 C112 28 99 39 99 56 C99 73 112 84 128 82 L127 69 C118 70 112 64 112 56 C112 48 118 42 127 43 L128 30 Z" />
+            <circle cx="142" cy="37" r="6" />
+            <rect x="136" y="47" width="12" height="34" rx="2.5" />
+            <path d="M161 31 L173 31 L173 44 L181 44 L181 54 L173 54 L173 67 C173 70 175 71 179 71 L181 71 L181 81 C176 82 170 82 166 79 C162 76 161 71 161 65 L161 54 L155 54 L155 44 L161 44 Z" />
+            <path d="M189 45 L200 45 L200 51 C203 46 208 44 214 45 L212 57 C206 56 201 58 201 65 L201 81 L189 81 Z" />
+            <path d="M238 44 C231 44 225 45 220 47 L222 57 C227 55 232 54 237 54 C242 54 244 56 244 59 L234 60 C223 61 218 66 218 73 C218 79 223 83 231 83 C237 83 241 81 244 77 L244 81 L256 81 L256 60 C256 49 249 44 238 44 Z M244 69 C242 72 239 74 235 74 C231 74 229 72 229 70 C229 68 231 66 236 66 L244 65 Z" />
+            <path d="M284 44 C277 44 271 45 266 47 L268 57 C273 55 278 54 283 54 C288 54 290 56 290 59 L280 60 C269 61 264 66 264 73 C264 79 269 83 277 83 C283 83 287 81 290 77 L290 81 L302 81 L302 60 C302 49 295 44 284 44 Z M290 69 C288 72 285 74 281 74 C277 74 275 72 275 70 C275 68 277 66 282 66 L290 65 Z" />
+            <path d="M312 29 L324 29 L324 49 C327 46 331 44 336 44 C344 44 349 49 349 59 L349 81 L337 81 L337 61 C337 57 335 55 331 55 C327 55 324 57 324 62 L324 81 L312 81 Z" />
+            <path d="M379 44 C372 44 366 45 361 47 L363 57 C368 55 373 54 378 54 C383 54 385 56 385 59 L375 60 C364 61 359 66 359 73 C359 79 364 83 372 83 C378 83 382 81 385 77 L385 81 L397 81 L397 60 C397 49 390 44 379 44 Z M385 69 C383 72 380 74 376 74 C372 74 370 72 370 70 C370 68 372 66 377 66 L385 65 Z" />
+            <circle cx="411" cy="54" r="4.3" />
+            <circle cx="411" cy="69" r="4.3" />
+          </g>
+        </svg>
+        <p class="text-sm text-stonewarm">Pure Valencia. Pressed Live. Zero Hidden Drama.</p>
+      </div>
+      <p class="text-xs text-stonewarm/70">Confidential Airport &amp; Premium Concession Pitch</p>
+    </div>
+  </footer>
+
+  <!-- Vanilla JavaScript: Ambient Particles, Parallax, Scroll Reveal & Live Financial Engine -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        /* =========================================================
+           1. INDIAN RUPEE FORMATTER (en-IN)
+           ========================================================= */
+        function formatINR(num) {
+          const rounded = Math.round(num);
+          const sign = rounded < 0 ? '-' : '';
+          return `${sign}₹${Math.abs(rounded).toLocaleString('en-IN')}`;
+        }
+
+        /* =========================================================
+           2. DOMESTIC / INTERNATIONAL FINANCIAL MODEL & SIMULATOR
+           ========================================================= */
+        const TERMINALS = {
+          domestic: {
+            label: 'Domestic',
+            altLabel: 'International',
+            prices: [324, 369, 396],
+            altPrices: [424, 469, 496],
+            avgPrice: 348.975, // 55% @ ₹324 + 27.5% @ ₹369 + 17.5% @ ₹396
+          },
+          international: {
+            label: 'International',
+            altLabel: 'Domestic',
+            prices: [424, 469, 496],
+            altPrices: [324, 369, 396],
+            avgPrice: 448.975, // +₹100 across every segment
+          },
+        };
+
+        const WEIGHTED_VAR_COST = 113.10; // 55% @ ₹105 + 27.5% @ ₹123 + 17.5% @ ₹123
+        const MONTHLY_FIXED = 273000;
+        const DAILY_FIXED = MONTHLY_FIXED / 30;
+        const CAPEX = 1500000;
+
+        let activeTerminalKey = 'domestic';
+        let currentCups = 90;
+
+        const terminalButtons = document.querySelectorAll('.terminal-toggle-btn');
+        const volumeSlider = document.getElementById('volume-slider');
+        const sliderValueDisplay = document.getElementById('slider-value-display');
+
+        const elPriceV1 = document.getElementById('price-v1');
+        const elPriceV2 = document.getElementById('price-v2');
+        const elPriceV3 = document.getElementById('price-v3');
+        const elAltV1 = document.getElementById('alt-price-v1');
+        const elAltV2 = document.getElementById('alt-price-v2');
+        const elAltV3 = document.getElementById('alt-price-v3');
+
+        const elHeroEntryPrice = document.getElementById('hero-entry-price');
+        const elHeroBE = document.getElementById('hero-breakeven');
+        const elHeroPayback = document.getElementById('hero-payback');
+        const elCompRange = document.getElementById('comp-citraaha-range');
+        const elFinSummary = document.getElementById('fin-pricing-summary');
+        const elUnitAvgPrice = document.getElementById('unit-avg-price');
+        const elUnitAvgCM = document.getElementById('unit-avg-cm');
+        const elUnitBE = document.getElementById('unit-breakeven');
+        const elScenarioLabel = document.getElementById('scenario-terminal-label');
+        const elScenarioBody = document.getElementById('scenario-table-body');
+
+        const elKpiDailyRev = document.getElementById('kpi-daily-rev');
+        const elKpiMonthlyRev = document.getElementById('kpi-monthly-rev');
+        const elKpiMonthlyProfit = document.getElementById('kpi-monthly-profit');
+        const elKpiPayback = document.getElementById('kpi-payback');
+
+        function renderScenarioTable(term) {
+          if (!elScenarioBody) return;
+          const avgCM = term.avgPrice - WEIGHTED_VAR_COST;
+          const rows = [
+            { name: 'Conservative', cups: 60, highlight: false },
+            { name: 'Base', cups: 90, highlight: true },
+            { name: 'Target', cups: 108, highlight: false },
+            { name: 'Peak', cups: 150, highlight: false },
+          ];
+
+          elScenarioBody.innerHTML = rows.map((row) => {
+            const dRev = row.cups * term.avgPrice;
+            const mRev = dRev * 30;
+            const mProfit = (row.cups * avgCM * 30) - MONTHLY_FIXED;
+            const payback = mProfit > 0 ? `${(CAPEX / mProfit).toFixed(1)} mos` : 'N/A';
+            const rowClass = row.highlight ? 'bg-valencia-500/[0.06]' : '';
+            const tagClass = row.highlight ? 'text-xs text-valencia-400 font-semibold ml-1' : 'text-xs text-stonewarm font-normal ml-1';
+            return `
+              <tr class="${rowClass}">
+                <td class="py-4 pr-4 font-semibold text-ivory">${row.name} <span class="${tagClass}">(${row.cups}/day)</span></td>
+                <td class="py-4 px-4 text-right text-stonewarm">${formatINR(dRev)}</td>
+                <td class="py-4 px-4 text-right text-ivory">${formatINR(mRev)}</td>
+                <td class="py-4 px-4 text-right font-bold text-botanical-400">${formatINR(mProfit)}</td>
+                <td class="py-4 pl-4 text-right font-bold text-valencia-400">${payback}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        function updateFinancials() {
+          const term = TERMINALS[activeTerminalKey];
+          const avgCM = term.avgPrice - WEIGHTED_VAR_COST;
+          const breakEven = DAILY_FIXED / avgCM;
+          const profit90 = (90 * avgCM * 30) - MONTHLY_FIXED;
+          const payback90 = CAPEX / profit90;
+
+          // Update Menu Card Prices & Secondary Labels
+          if (elPriceV1) elPriceV1.textContent = formatINR(term.prices[0]);
+          if (elPriceV2) elPriceV2.textContent = formatINR(term.prices[1]);
+          if (elPriceV3) elPriceV3.textContent = formatINR(term.prices[2]);
+          if (elAltV1) elAltV1.textContent = `${term.altLabel}: ${formatINR(term.altPrices[0])}`;
+          if (elAltV2) elAltV2.textContent = `${term.altLabel}: ${formatINR(term.altPrices[1])}`;
+          // Update Hero & Comparison Table & Unit Economics Baseline
+          if (elHeroEntryPrice) elHeroEntryPrice.textContent = formatINR(term.prices[0]);
+          if (elHeroBE) elHeroBE.innerHTML = `${breakEven.toFixed(1)} <span class="text-xs font-semibold text-stonewarm">cups/day</span>`;
+          if (elHeroPayback) elHeroPayback.innerHTML = `${payback90.toFixed(1)} <span class="text-xs font-semibold text-stonewarm">mos</span>`;
+          if (elCompRange) elCompRange.textContent = `${formatINR(term.prices[0])}–${formatINR(term.prices[2])}`;
+          if (elFinSummary) {
+            elFinSummary.innerHTML = `${term.label} Pricing: <span class="text-ivory font-semibold">${formatINR(term.prices[0])}</span> (55%) • <span class="text-ivory font-semibold">${formatINR(term.prices[1])}</span> (27.5%) • <span class="text-ivory font-semibold">${formatINR(term.prices[2])}</span> (17.5%)`;
+          }
+          if (elUnitAvgPrice) elUnitAvgPrice.textContent = formatINR(term.avgPrice);
+          if (elUnitAvgCM) elUnitAvgCM.innerHTML = `${formatINR(avgCM)} <span class="text-xs font-semibold text-stonewarm">/ cup</span>`;
+          if (elUnitBE) elUnitBE.innerHTML = `${breakEven.toFixed(1)} <span class="text-xs font-semibold text-stonewarm">cups/day</span>`;
+          if (elScenarioLabel) elScenarioLabel.textContent = `(${term.label})`;
+
+          // Update Live Simulator KPIs
+          const dailyRev = currentCups * term.avgPrice;
+          const monthlyRev = dailyRev * 30;
+          const monthlyProfit = (currentCups * avgCM * 30) - MONTHLY_FIXED;
+          const paybackMonths = monthlyProfit > 0 ? (CAPEX / monthlyProfit) : null;
+
+          if (sliderValueDisplay) sliderValueDisplay.textContent = currentCups;
+          if (elKpiDailyRev) elKpiDailyRev.textContent = formatINR(dailyRev);
+          if (elKpiMonthlyRev) elKpiMonthlyRev.textContent = formatINR(monthlyRev);
+
+          if (elKpiMonthlyProfit) {
+            elKpiMonthlyProfit.textContent = formatINR(monthlyProfit);
+            elKpiMonthlyProfit.className = monthlyProfit >= 0
+              ? 'text-2xl sm:text-3xl font-extrabold text-botanical-400 tabular-nums'
+              : 'text-2xl sm:text-3xl font-extrabold text-red-400 tabular-nums';
+          }
+
+          if (elKpiPayback) {
+            elKpiPayback.innerHTML = paybackMonths !== null
+              ? `${paybackMonths.toFixed(1)} <span class="text-sm font-semibold text-stonewarm">mos</span>`
+              : `<span class="text-red-400 text-lg">N/A</span>`;
+          }
+
+          renderScenarioTable(term);
+        }
+
+        function setTerminal(key) {
+          if (!TERMINALS[key]) return;
+          activeTerminalKey = key;
+          terminalButtons.forEach((btn) => {
+            const isActive = btn.getAttribute('data-terminal') === key;
+            const isNavBtn = btn.closest('header') !== null;
+            const sizeClasses = isNavBtn ? 'px-3 py-1.5 text-[11px]' : 'px-4 py-2 text-xs';
+            btn.className = isActive
+              ? `terminal-toggle-btn ${sizeClasses} rounded-full font-bold tracking-wide transition-all cursor-pointer bg-valencia-500 text-obsidian shadow-citrus`
+              : `terminal-toggle-btn ${sizeClasses} rounded-full font-bold tracking-wide transition-all cursor-pointer text-stonewarm hover:text-ivory`;
+          });
+          updateFinancials();
+        }
+
+        terminalButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setTerminal(btn.getAttribute('data-terminal'));
+          });
+        });
+
+        if (volumeSlider) {
+          volumeSlider.addEventListener('input', (e) => {
+            currentCups = parseInt(e.target.value, 10) || 90;
+            updateFinancials();
+          });
+        }
+
+        // Export PDF Print Handler
+        const exportBtn = document.getElementById('export-pdf-btn');
+        if (exportBtn) {
+          exportBtn.addEventListener('click', () => window.print());
+        }
+
+        // Initialize Default Terminal (Domestic @ 90 cups/day)
+        setTerminal('domestic');
+
+        /* =========================================================
+           3. AMBIENT CITRUS PARTICLE CANVAS & PARALLAX
+           ========================================================= */
+        const canvas = document.getElementById('citrus-canvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        const heroParallax = document.getElementById('hero-parallax-target');
+        const motionToggle = document.getElementById('motion-toggle');
+        const motionState = document.getElementById('motion-state');
+
+        let motionEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let particles = [];
+        let lastScrollY = window.scrollY || 0;
+        let scrollVelocity = 0;
+
+        function updateMotionUI() {
+          if (motionState) {
+            motionState.textContent = motionEnabled ? 'On' : 'Off';
+            motionState.className = motionEnabled ? 'text-valencia-400' : 'text-stonewarm';
+          }
+          if (motionToggle) {
+            motionToggle.setAttribute('aria-pressed', String(motionEnabled));
+          }
+          if (!motionEnabled && heroParallax) {
+            heroParallax.style.transform = 'translate3d(0, 0, 0)';
+          }
+        }
+
+        if (motionToggle) {
+          motionToggle.addEventListener('click', () => {
+            motionEnabled = !motionEnabled;
+            updateMotionUI();
+          });
+        }
+        updateMotionUI();
+
+        function resizeCanvas() {
+          if (!canvas) return;
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+
+        function initParticles() {
+          if (!canvas) return;
+          particles = [];
+          const count = window.innerWidth < 768 ? 22 : 42;
+          const colors = [
+            'rgba(245, 130, 32, 0.22)',
+            'rgba(255, 184, 77, 0.16)',
+            'rgba(255, 209, 102, 0.14)',
+            'rgba(52, 168, 114, 0.10)',
+          ];
+          for (let i = 0; i < count; i++) {
+            particles.push({
+              x: Math.random() * canvas.width,
+              y: Math.random() * canvas.height,
+              r: Math.random() * 6 + 2,
+              vx: (Math.random() - 0.5) * 0.25,
+              vy: -(Math.random() * 0.35 + 0.12),
+              color: colors[i % colors.length],
+              isBokeh: i % 4 === 0,
+            });
+          }
+        }
+
+        window.addEventListener('scroll', () => {
+          const currentY = window.scrollY || 0;
+          scrollVelocity = Math.max(-18, Math.min(18, (currentY - lastScrollY) * 0.25));
+          lastScrollY = currentY;
+
+          if (motionEnabled && heroParallax && currentY < 900) {
+            heroParallax.style.transform = `translate3d(0, ${(currentY * 0.08).toFixed(1)}px, 0)`;
+          }
+        }, { passive: true });
+
+        function animateParticles() {
+          if (ctx && canvas) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (motionEnabled) {
+              scrollVelocity *= 0.92;
+              for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy - scrollVelocity * 0.12;
+
+                if (p.y < -20) p.y = canvas.height + 20;
+                if (p.y > canvas.height + 20) p.y = -20;
+                if (p.x < -20) p.x = canvas.width + 20;
+                if (p.x > canvas.width + 20) p.x = -20;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.isBokeh ? p.r * 2.4 : p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+              }
+            }
+          }
+          window.requestAnimationFrame(animateParticles);
+        }
+
+        resizeCanvas();
+        initParticles();
+        window.addEventListener('resize', () => {
+          resizeCanvas();
+          initParticles();
+        });
+        window.requestAnimationFrame(animateParticles);
+
+        /* =========================================================
+           4. RELIABLE SCROLL REVEAL (WITH FALLBACK)
+           ========================================================= */
+        const revealItems = document.querySelectorAll('.reveal-item');
+        if ('IntersectionObserver' in window && motionEnabled) {
+          document.body.classList.add('reveal-init');
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.08 });
+
+          revealItems.forEach((item) => observer.observe(item));
+
+          // Safety fallback so no section ever remains hidden
+          setTimeout(() => {
+            revealItems.forEach((item) => item.classList.add('is-visible'));
+          }, 1200);
+        } else {
+          revealItems.forEach((item) => item.classList.add('is-visible'));
+        }
+      } catch (err) {
+        console.error('Citraaha: initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
