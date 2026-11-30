@@ -1145,7 +1145,12 @@ export function PresentationView({
             }`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-5 space-y-2.5">
+                <h3 className="font-display text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#141413] leading-snug">
+                  I am Srinivas Majji founder of{' '}
+                  <span className="text-[#F58220]">Citraaha</span>
+                  <span className="text-[#15803D]">:</span>
+                </h3>
                 {isEditing ? (
                   <textarea
                     aria-label="Founder background"
@@ -1155,7 +1160,7 @@ export function PresentationView({
                     className="w-full rounded-md border border-[#E7E5E4] px-3 py-2 text-sm text-[#141413] leading-relaxed"
                   />
                 ) : (
-                  <p className="text-sm sm:text-[15px] text-[#141413] leading-relaxed font-medium">
+                  <p className="text-sm sm:text-[15px] text-[#57534E] leading-relaxed">
                     {pitchState.founderProfile.background}
                   </p>
                 )}
