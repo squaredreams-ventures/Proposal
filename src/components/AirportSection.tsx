@@ -11,8 +11,7 @@ import {
   savePitchState,
 } from '../data/citraahaData';
 import { CitraahaLogo } from './CitraahaLogo';
-
-const KIOSK_IMAGE_URL = '/src/assets/images/citraaha_kiosk_concept_1795967776106.jpg';
+import KIOSK_IMAGE_URL from '../assets/images/citraaha_kiosk_concept_1795967776106.jpg';
 
 export function AirportSection() {
   const [pitchState, setPitchState] = useState<PitchDeckState>(() => loadPitchState());

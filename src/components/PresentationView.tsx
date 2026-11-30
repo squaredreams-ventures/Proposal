@@ -42,8 +42,7 @@ import { OrangeOdysseyMorphStage } from './OrangeOdysseyMorphStage';
 import { VariantIllustration } from './MenuSection';
 import { VersionSwitcher, ViewMode } from './VersionSwitcher';
 import { HeroFloatingOrange3D } from './HeroFloatingOrange3D';
-
-const KIOSK_IMAGE_URL = '/src/assets/images/citraaha_kiosk_concept_1795967776106.jpg';
+import KIOSK_IMAGE_URL from '../assets/images/citraaha_kiosk_concept_1795967776106.jpg';
 
 interface CreativeChapter {
   id: string;

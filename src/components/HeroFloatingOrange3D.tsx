@@ -7,8 +7,7 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
-
-const VALENCIA_3D_IMAGE_URL = '/src/assets/images/valencia_3d_photoreal_1796019382148.jpg';
+import VALENCIA_3D_IMAGE_URL from '../assets/images/valencia_3d_photoreal_1796019382148.jpg';
 
 interface HeroFloatingOrange3DProps {
   /** Framer Motion scroll progress through the hero section (0 at top -> 1 leaving viewport) */
