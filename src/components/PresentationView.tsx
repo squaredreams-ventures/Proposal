@@ -35,7 +35,6 @@ import { CitraahaLogo, PauseMotif } from './CitraahaLogo';
 import { OrangeOdysseyMorphStage } from './OrangeOdysseyMorphStage';
 import { InteractiveMenuGrid } from './MenuSection';
 import { VolumeStressTestSlider } from './VolumeStressTestSlider';
-import { VersionSwitcher, ViewMode } from './VersionSwitcher';
 import { HeroFloatingOrange3D } from './HeroFloatingOrange3D';
 import KIOSK_IMAGE_URL from '../assets/images/citraaha_kiosk_concept_1795967776106.jpg';
 
@@ -113,15 +112,11 @@ const textReveal = {
 interface PresentationViewProps {
   terminal: TerminalKey;
   onTerminalChange: (key: TerminalKey) => void;
-  viewMode: ViewMode;
-  onViewModeChange: (mode: ViewMode) => void;
 }
 
 export function PresentationView({
   terminal,
   onTerminalChange,
-  viewMode,
-  onViewModeChange,
 }: PresentationViewProps) {
   // Hero scroll-controlled 3D camera ref
   const heroSectionRef = useRef<HTMLElement>(null);
@@ -243,7 +238,7 @@ export function PresentationView({
 
   return (
     <div id="pres-top" className="min-h-screen bg-[#FFFFFF] text-[#141413]">
-      {/* NO STICKY NAV MENU — Only always-visible top-left brand logo + top-right version switcher */}
+      {/* Always-visible top-left brand logo anchor */}
       <a
         href="#pres-top"
         onClick={(e) => {
@@ -256,10 +251,6 @@ export function PresentationView({
         <CitraahaLogo height={24} />
       </a>
 
-      <div className="fixed top-4 right-4 sm:top-5 sm:right-8 z-50">
-        <VersionSwitcher mode={viewMode} onChange={onViewModeChange} />
-      </div>
-
       {/* ===================================================================== */}
       {/* ACT 01: FLOATING 3D ORANGE HERO (VISUAL LEFT, CREATIVE COPY RIGHT)    */}
       {/* ===================================================================== */}
@@ -267,7 +258,7 @@ export function PresentationView({
         ref={heroSectionRef}
         className="relative min-h-screen w-full overflow-hidden bg-milky-mesh-hero flex flex-col justify-between"
       >
-        {/* Top breathing space beneath fixed logo & switcher */}
+        {/* Top breathing space beneath fixed logo */}
         <div className="h-20 sm:h-24 shrink-0" aria-hidden="true" />
 
         {/* Balanced Z-Pattern Split: Photorealistic Floating 3D Orange LEFT, Creative Copy RIGHT */}

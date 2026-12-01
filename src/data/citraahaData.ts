@@ -296,6 +296,8 @@ export function getCombinationInsight(
   };
 }
 
+export type CupPrintStyle = 'icon' | 'wordmark-vertical';
+
 export interface MenuVariant {
   id: 'pure' | 'chia-basil' | 'ginger-salt';
   rankTag: string;
@@ -305,6 +307,7 @@ export interface MenuVariant {
   priceIndex: 0 | 1 | 2;
   image: string;
   imageAlt: string;
+  cupPrint: CupPrintStyle;
   includedAddOns: AddOnId[];
   summary: string;
   highlights: [string, string];
@@ -322,7 +325,8 @@ export const MENU_VARIANTS: MenuVariant[] = [
     priceIndex: 0,
     image: menuPureSqueezeImg,
     imageAlt:
-      'Thickened frosted PP takeaway cup with clear snap lid and red heart stopper filled with cold-pressed Valencia orange juice beside ten whole almonds',
+      'Thickened frosted PP takeaway cup printed with the white Citraaha droplet icon, clear snap lid, and red heart stopper filled with cold-pressed Valencia orange juice beside ten whole almonds',
+    cupPrint: 'icon',
     includedAddOns: [],
     summary: '100% cold-pressed imported Valencia orange juice poured live—available with an optional 10-almond fiber pack.',
     highlights: ['100% Cold-Pressed', 'Zero Added Sugar'],
@@ -342,7 +346,8 @@ export const MENU_VARIANTS: MenuVariant[] = [
     priceIndex: 1,
     image: menuChiaBasilImg,
     imageAlt:
-      'Thickened frosted PP takeaway cup with clear snap lid and red heart stopper filled with Valencia orange juice, suspended chia and sabja basil seeds, and fresh basil leaves',
+      'Thickened frosted PP takeaway cup printed with the vertical white citraaha: wordmark, clear snap lid, and red heart stopper filled with Valencia orange juice, suspended chia and sabja basil seeds, and fresh basil leaves',
+    cupPrint: 'wordmark-vertical',
     includedAddOns: ['chia', 'basil'],
     summary: 'Pure Valencia orange juice infused with freshly hydrated chia and sabja basil seeds for fiber and clean cabin hydration.',
     highlights: ['Soaked Chia & Basil', 'Steady Energy'],
@@ -362,7 +367,8 @@ export const MENU_VARIANTS: MenuVariant[] = [
     priceIndex: 2,
     image: menuGingerZestImg,
     imageAlt:
-      'Thickened frosted PP takeaway cup with clear snap lid and red heart stopper filled with Valencia orange juice, fresh orange zest, mint, sliced ginger root, and pink mineral salt',
+      'Thickened frosted PP takeaway cup printed with the white Citraaha droplet icon, clear snap lid, and red heart stopper filled with Valencia orange juice, fresh orange zest, mint, sliced ginger root, and pink mineral salt',
+    cupPrint: 'icon',
     includedAddOns: ['ginger'],
     summary: 'Cold-pressed Valencia orange elevated with fresh ginger juice, mineral salt, and a bright citrus twist for flight recovery.',
     highlights: ['Fresh Ginger Juice', 'Mineral Salt'],

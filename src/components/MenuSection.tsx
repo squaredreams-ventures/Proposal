@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -11,6 +11,9 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { MENU_VARIANTS, TerminalKey } from '../data/citraahaData';
+import { CitraahaVerticalWordmark } from './CitraahaLogo';
+
+const CITRAAHA_ICON_LOGO_URL = `${import.meta.env.BASE_URL}assets/aistudio/citraaha_icon_logo_b2a26ba3.svg`;
 
 interface InteractiveMenuGridProps {
   terminal?: TerminalKey;
@@ -44,9 +47,35 @@ const CUP_TRAVEL_FEATURES = [
  */
 export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
   const prefersReducedMotion = useReducedMotion();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [stageVisible, setStageVisible] = useState<boolean>(false);
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [prevActiveIndex, setPrevActiveIndex] = useState<number>(0);
+  const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setStageVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setStageVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '240px 0px', threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const markImageLoaded = useCallback((id: string) => {
+    setLoadedImages((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+  }, []);
 
   const total = MENU_VARIANTS.length;
   const activeVariant = MENU_VARIANTS[activeIndex];
@@ -125,7 +154,10 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
       </div>
 
       {/* 2. FLAGSHIP HERO CAROUSEL STAGE — LARGE, BALANCED, PREMIUM SPOTLIGHT */}
-      <div className="relative mt-4 sm:mt-6 h-[340px] sm:h-[445px] md:h-[505px] w-full max-w-[1040px] mx-auto overflow-hidden select-none">
+      <div
+        ref={stageRef}
+        className="relative mt-4 sm:mt-6 h-[340px] sm:h-[445px] md:h-[505px] w-full max-w-[1040px] mx-auto overflow-hidden select-none"
+      >
         {/* Sunlit Valencia Golden Studio Backlight Aura */}
         <div
           aria-hidden="true"
@@ -216,21 +248,82 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
               >
                 <div className="relative w-full aspect-[6/5] flex items-center justify-center">
                   {!imgErrors[variant.id] ? (
-                    <img
-                      src={variant.image}
-                      alt={isCenter ? variant.imageAlt : ''}
-                      aria-hidden={!isCenter}
-                      referrerPolicy="no-referrer"
-                      draggable={false}
-                      onError={() =>
-                        setImgErrors((prev) => ({ ...prev, [variant.id]: true }))
-                      }
-                      className={`w-full h-full object-contain pointer-events-none select-none transition-[filter] duration-300 ${
-                        isCenter
-                          ? 'drop-shadow-[0_22px_28px_rgba(160,72,12,0.18)]'
-                          : 'drop-shadow-[0_10px_14px_rgba(20,20,19,0.08)]'
-                      }`}
-                    />
+                    <>
+                      {/* Subtle frosted citrus silhouette placeholder while lazy image decodes */}
+                      <div
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-x-[26%] top-[14%] bottom-[8%] rounded-t-[28%] rounded-b-[42%] bg-gradient-to-b from-[#FFF4EA]/85 via-[#FFE6CE]/65 to-[#FDE2C4]/45 transition-opacity duration-400 ${
+                          loadedImages[variant.id] ? 'opacity-0' : 'opacity-100'
+                        }`}
+                      />
+                      {stageVisible && (
+                        <>
+                          <img
+                            ref={(node) => {
+                              if (node && node.complete && node.naturalWidth > 0) {
+                                markImageLoaded(variant.id);
+                              }
+                            }}
+                            src={variant.image}
+                            alt={isCenter ? variant.imageAlt : ''}
+                            aria-hidden={!isCenter}
+                            loading="lazy"
+                            decoding="async"
+                            fetchPriority={isCenter ? 'high' : 'low'}
+                            referrerPolicy="no-referrer"
+                            draggable={false}
+                            onLoad={() => markImageLoaded(variant.id)}
+                            onError={() =>
+                              setImgErrors((prev) => ({ ...prev, [variant.id]: true }))
+                            }
+                            className={`relative z-10 w-full h-full object-contain pointer-events-none select-none transition-[opacity,transform,filter] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                              prefersReducedMotion ? 'duration-150' : 'duration-500'
+                            } ${
+                              loadedImages[variant.id]
+                                ? 'opacity-100 scale-100'
+                                : prefersReducedMotion
+                                ? 'opacity-0'
+                                : 'opacity-0 scale-[0.975]'
+                            } ${
+                              isCenter
+                                ? 'drop-shadow-[0_22px_28px_rgba(160,72,12,0.18)]'
+                                : 'drop-shadow-[0_10px_14px_rgba(20,20,19,0.08)]'
+                            }`}
+                          />
+
+                          {/* Coordinate-locked screen-printed white Citraaha cup branding */}
+                          <div
+                            aria-hidden="true"
+                            className={`pointer-events-none absolute inset-0 z-20 select-none transition-[opacity,transform] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                              prefersReducedMotion ? 'duration-150' : 'duration-500'
+                            } ${
+                              loadedImages[variant.id]
+                                ? 'opacity-100 scale-100'
+                                : prefersReducedMotion
+                                ? 'opacity-0'
+                                : 'opacity-0 scale-[0.975]'
+                            }`}
+                          >
+                            {variant.cupPrint === 'icon' ? (
+                              <div className="absolute left-1/2 top-[59%] -translate-x-1/2 -translate-y-1/2 w-[13.5%] flex items-center justify-center [mask-image:linear-gradient(90deg,rgba(0,0,0,0.78)_0%,rgba(0,0,0,0.98)_38%,rgba(0,0,0,0.92)_72%,rgba(0,0,0,0.74)_100%)] [-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0.78)_0%,rgba(0,0,0,0.98)_38%,rgba(0,0,0,0.92)_72%,rgba(0,0,0,0.74)_100%)]">
+                                <img
+                                  src={CITRAAHA_ICON_LOGO_URL}
+                                  alt=""
+                                  aria-hidden="true"
+                                  draggable={false}
+                                  referrerPolicy="no-referrer"
+                                  className="w-full h-auto opacity-[0.92] brightness-0 invert drop-shadow-[0_1px_2.5px_rgba(145,62,10,0.22)]"
+                                />
+                              </div>
+                            ) : (
+                              <div className="absolute left-1/2 top-[60.5%] -translate-x-[54%] -translate-y-1/2 h-[44%] flex items-center justify-center">
+                                <CitraahaVerticalWordmark className="h-full w-auto opacity-[0.93] drop-shadow-[0_1px_3px_rgba(130,54,8,0.26)]" />
+                              </div>
+                            )}
+                          </div>
+                        </>
+                      )}
+                    </>
                   ) : (
                     <div className="p-6 text-center">
                       <p className="tabular-nums-mono text-xs font-semibold text-[#F58220]">
@@ -387,38 +480,3 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
   );
 }
 
-interface MenuSectionProps {
-  terminal: TerminalKey;
-  onTerminalChange: (key: TerminalKey) => void;
-}
-
-export function MenuSection(_props: MenuSectionProps) {
-  return (
-    <section
-      id="menu"
-      className="py-16 sm:py-24 bg-milky-mesh-alt border-t border-[#E7E5E4]"
-    >
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
-          <div className="max-w-xl space-y-2">
-            <div className="flex items-center gap-2 text-xs sm:text-sm text-[#57534E]">
-              <span className="tabular-nums-mono text-[#F58220] font-semibold">01.</span>
-              <span>Signature Menu Lineup</span>
-              <span aria-hidden="true">·</span>
-              <span>Crafted by People Who Care</span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#141413]">
-              Three Focused Variants. Zero Added Sugar.
-            </h2>
-          </div>
-
-          <p className="text-xs sm:text-sm text-[#57534E] max-w-md lg:text-right leading-relaxed">
-            Select a variant above the cup to explore each cold-pressed pour and its fiber balance.
-          </p>
-        </div>
-
-        <InteractiveMenuGrid />
-      </div>
-    </section>
-  );
-}
