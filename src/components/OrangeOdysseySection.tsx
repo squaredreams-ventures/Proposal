@@ -67,7 +67,7 @@ const ODYSSEY_CHAPTERS: OdysseyChapter[] = [
     index: '04',
     stageLabel: 'Pure 30s Pour',
     locationTag: 'Fiber-Balanced Cup',
-    headline: 'Squeezed in 30 seconds.',
+    headline: 'Cold Pressed in 30 seconds.',
     accentWord: 'Balanced before you board.',
     narrative:
       'Pure golden juice streams straight into the cup—thoughtfully paired with 10 whole almonds, hydrated chia & basil seeds, or fresh ginger and mineral salt.',

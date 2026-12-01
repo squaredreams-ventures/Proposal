@@ -54,41 +54,41 @@ const CREATIVE_ODYSSEY_CHAPTERS: CreativeChapter[] = [
   {
     id: 'pres-branch',
     index: '01',
-    stageLabel: 'The Branch',
+    stageLabel: 'Global Sourcing',
     originNote: 'Egypt & South Africa',
-    headline: 'Sun-kissed in',
-    accentWord: 'two hemispheres.',
-    body: 'Egypt in winter. South Africa in summer. Hand-picked at cool first light so natural sweetness never needs a drop of syrup.',
+    headline: 'Year-round Valencia harvest from',
+    accentWord: 'Egypt & South Africa.',
+    body: 'Counter-seasonal winter and summer orchards picked at cool first light—consistent natural sweetness with zero concentrates or added sugar, 365 days a year.',
     humanTouch: 'Grown and selected by third-generation orchard families—never rushed by storage gas.',
   },
   {
     id: 'pres-crossing',
     index: '02',
-    stageLabel: 'The Crossing',
-    originNote: '4°C Sealed Cold Chain',
-    headline: 'Four degrees',
-    accentWord: 'from grove to gate.',
-    body: 'One unbroken refrigerated corridor across oceans and skies—arriving in Hyderabad as crisp and fragrant as harvest morning.',
-    humanTouch: 'Cold-chain stewards inspect peel radiance and temperature logs at every handoff.',
+    stageLabel: '4°C Cold Chain',
+    originNote: '4°C Sealed Corridor',
+    headline: 'Unbroken 4°C cold chain',
+    accentWord: 'from grove to terminal.',
+    body: 'Refrigerated transit straight to Hyderabad’s airside prep bay, arriving as crisp and fragrant as harvest morning.',
+    humanTouch: 'Cold-chain stewards inspect citrus aroma, peel radiance, and temperature logs at every handoff.',
   },
   {
     id: 'pres-reveal',
     index: '03',
-    stageLabel: 'The Glass Theater',
+    stageLabel: 'Glass Theater',
     originNote: 'Open-Entry Kiosk',
     headline: 'Nothing hidden.',
     accentWord: 'Everything washed.',
-    body: 'Inside six feet of clear curved glass, watch the outer rinse, the clean split, and the slow cold press—zero bitter peel oil.',
-    humanTouch: 'Eye-to-eye craft from real people who care for your health—never robotic vending boxes.',
+    body: 'Inside six feet of clear curved glass, guests watch the outer rinse, clean split, and gentle cold press—zero bitter peel oil and complete hygiene confidence.',
+    humanTouch: 'Eye-to-eye craft from real people who care for guest wellness—never robotic vending boxes.',
   },
   {
     id: 'pres-pour',
     index: '04',
-    stageLabel: 'The Human Pause',
+    stageLabel: '30s Live Pour',
     originNote: '30 Seconds Live',
-    headline: 'A warm breath',
-    accentWord: 'before boarding.',
-    body: 'Liquid Valencia gold poured straight into your cup—thoughtfully balanced with almonds, soaked chia, or fresh ginger for the sky ahead.',
+    headline: 'Cold Pressed in 30 seconds.',
+    accentWord: 'Balanced before you board.',
+    body: 'Liquid Valencia gold poured into a spill-proof, travel-ready cup—thoughtfully paired with almonds, hydrated chia & basil seeds, or fresh ginger.',
     humanTouch: ';: Pause. Breathe. Nourish. Fly.',
   },
 ];
@@ -294,19 +294,22 @@ export function PresentationView({
 
             <motion.h1
               variants={textReveal}
-              className="font-display font-bold tracking-[-0.03em] text-[#141413] leading-[1.05] text-balance"
-              style={{ fontSize: 'clamp(2.4rem, 4.5vw, 4.1rem)' }}
+              className="font-display font-bold tracking-[-0.03em] text-[#141413] leading-[1.06] text-balance"
+              style={{ fontSize: 'clamp(2.3rem, 4.2vw, 3.8rem)' }}
             >
-              Thirty seconds of sunlight{' '}
-              <span className="text-[#F58220]">before thirty thousand feet.</span>
+              Fresh Valencia orange juice,{' '}
+              <span className="text-[#F58220]">cold-pressed live at the gate.</span>
             </motion.h1>
 
             <motion.p
               variants={textReveal}
               className="text-base sm:text-lg text-[#57534E] leading-relaxed max-w-lg"
             >
-              Real Valencias. Warm human hands. Zero secrets—cold-pressed live right at your
-              departure gate.
+              <span className="font-medium text-[#141413]">
+                Thirty seconds of sunlight before thirty thousand feet.
+              </span>{' '}
+              Real Valencias, warm human hospitality, and visible craft inside an 80 sq ft airport
+              kiosk.
             </motion.p>
 
             <motion.div variants={textReveal} className="flex flex-wrap items-center gap-4 pt-1">
@@ -315,7 +318,7 @@ export function PresentationView({
                 onClick={() => scrollToId('pres-odyssey')}
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#F58220] hover:bg-[#D96B0C] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F58220]"
               >
-                <span>Begin the Story</span>
+                <span>Explore the Concept</span>
                 <ArrowDown className="w-4 h-4" />
               </button>
               <button
@@ -323,7 +326,7 @@ export function PresentationView({
                 onClick={() => scrollToId('pres-numbers')}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#141413] hover:text-[#F58220] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span>Jump to Economics</span>
+                <span>View Unit Economics</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </motion.div>
@@ -548,12 +551,13 @@ export function PresentationView({
                 Fiber-Conscious Menu · Zero Added Sugar
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#141413]">
-                Three pours built for cabin altitude.
+                Three focused pours. Zero added sugar.
               </h2>
             </div>
 
             <p className="text-xs sm:text-sm text-[#57534E] max-w-md lg:text-right leading-relaxed">
-              Select a variant above the cup to explore each cold-pressed pour and its nutrition notes.
+              Crafted for cabin hydration and fast boarding—select a variant above the cup to
+              explore its fiber balance and travel-ready packaging.
             </p>
           </div>
 
@@ -603,7 +607,8 @@ export function PresentationView({
                   Core Principle · Health &amp; Humanity
                 </p>
                 <h2 className="font-display text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#141413] leading-[1.08] text-balance">
-                  Machines dispense. <span className="text-[#F58220]">Humans care.</span>
+                  Human-led hospitality—
+                  <span className="text-[#F58220]">never robotic vending.</span>
                 </h2>
                 <p className="text-[15px] sm:text-base text-[#57534E] leading-relaxed">
                   Terminals surround travelers with humming metal boxes that dispense bottled sugar
@@ -695,7 +700,7 @@ export function PresentationView({
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <div className="space-y-1.5">
               <p className="text-xs font-semibold text-[#F58220]">
-                Concourse Unit Economics &amp; Payback
+                Concourse Unit Economics &amp; ₹28.5L CapEx Payback
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#141413]">
                 Fast pour. Faster payback.
@@ -985,8 +990,8 @@ export function PresentationView({
               <p className="text-xs font-semibold text-[#F58220]">
                 80 sq ft Concourse Architecture &amp; Leadership
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#141413]">
-                Open to welcome. Six feet tall to glow.
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#141413] text-balance">
+                80 sq ft open kiosk. Built for airport concourses.
               </h2>
             </div>
 
@@ -1052,7 +1057,7 @@ export function PresentationView({
               <div className="space-y-2.5">
                 <p className="text-xs font-semibold text-[#15803D]">Designed for Flow</p>
                 <h3 className="font-display text-2xl font-bold text-[#141413] leading-snug">
-                  A beacon of calm transparency in a rushing concourse.
+                  Open-entry hospitality designed for effortless passenger flow.
                 </h3>
               </div>
 
