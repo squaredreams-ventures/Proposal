@@ -7,7 +7,7 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
-import VALENCIA_3D_IMAGE_URL from '../assets/images/valencia_3d_photoreal_1796019382148.jpg';
+import VALENCIA_3D_IMAGE_URL from '../assets/images/valencia_3d_photoreal_transparent.png';
 
 interface HeroFloatingOrange3DProps {
   /** Framer Motion scroll progress through the hero section (0 at top -> 1 leaving viewport) */
@@ -140,12 +140,7 @@ export function HeroFloatingOrange3D({ scrollProgress }: HeroFloatingOrange3DPro
                 alt="Photorealistic floating 3D Valencia orange glistening with fresh water dewdrops and emerald citrus leaves"
                 referrerPolicy="no-referrer"
                 onError={() => setImgError(true)}
-                className="w-full h-full object-contain mix-blend-multiply drop-shadow-[0_18px_28px_rgba(180,82,10,0.14)]"
-                style={{
-                  WebkitMaskImage:
-                    'radial-gradient(circle at 50% 50%, black 66%, transparent 98%)',
-                  maskImage: 'radial-gradient(circle at 50% 50%, black 66%, transparent 98%)',
-                }}
+                className="w-full h-full object-contain drop-shadow-[0_18px_28px_rgba(180,82,10,0.16)] select-none pointer-events-none"
               />
             ) : (
               <div className="w-48 h-48 rounded-full bg-gradient-to-br from-[#FFB046] via-[#F58220] to-[#CC4E00]" />

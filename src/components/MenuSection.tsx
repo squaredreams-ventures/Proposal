@@ -35,12 +35,12 @@ const CUP_TRAVEL_FEATURES = [
 ];
 
 /**
- * Interactive Carousel Product Display:
+ * Interactive Flagship Carousel Product Display:
  * - Top Variant Menu Bar for switching variants
- * - Continuous 3-slot mounted spring carousel using true transparent PNG cup renders
- *   positioned tightly together with smooth Left / Center / Right spring gliding
- * - Below the cup: Product Name, Description, and 3 icon-led blocks:
- *   (1) Nutrition & Fiber Notes, (2) Inside the Cup, (3) Travel-Ready Cup (Spill-Proof, Kids-Safe, Travel)
+ * - Large, eye-catching center hero stage with sunlit Valencia aura, architectural halo ring,
+ *   and pixel-balanced transparent PNG cups smoothly gliding in a continuous 3-slot spring carousel
+ * - Below the cup: Balanced Product Identity, Formulation summary, and 3 equal-height icon-led blocks:
+ *   (1) Nutrition & Fiber Notes, (2) Inside the Cup, (3) Spill-Proof & Travel-Ready Cup
  */
 export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -79,7 +79,7 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
   return (
     <div
       onKeyDown={handleKeyDown}
-      className="rounded-3xl bg-white/95 border border-[#E7E5E4] px-4 py-7 sm:px-8 sm:py-10 shadow-[0_6px_30px_-14px_rgba(20,20,19,0.06)]"
+      className="rounded-3xl bg-gradient-to-b from-white via-[#FFFDFB] to-white border border-[#E7E5E4] px-4 py-8 sm:px-10 sm:py-12 shadow-[0_14px_44px_-22px_rgba(20,20,19,0.10)]"
     >
       {/* 1. TOP VARIANT MENU BAR */}
       <div className="flex justify-center">
@@ -97,7 +97,7 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => selectVariant(idx)}
-                className={`relative px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`relative px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   isActive ? 'text-white' : 'text-[#57534E] hover:text-[#141413]'
                 }`}
               >
@@ -105,7 +105,7 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
                   <motion.span
                     layoutId="activeCarouselVariantTab"
                     transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-                    className="absolute inset-0 rounded-lg bg-[#F58220] shadow-[0_4px_14px_-4px_rgba(245,130,32,0.55)]"
+                    className="absolute inset-0 rounded-lg bg-[#F58220] shadow-[0_6px_18px_-4px_rgba(245,130,32,0.55)]"
                   />
                 )}
                 <span className="relative z-10 flex items-center gap-2">
@@ -124,16 +124,32 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
         </div>
       </div>
 
-      {/* 2. TIGHT CONTINUOUS 3-CUP CAROUSEL STAGE (TRUE TRANSPARENT PNGs) */}
-      <div className="relative mt-4 sm:mt-6 h-[270px] sm:h-[325px] md:h-[350px] w-full max-w-[760px] mx-auto overflow-hidden select-none">
-        {/* Soft warm studio glow centered behind the hero cup */}
+      {/* 2. FLAGSHIP HERO CAROUSEL STAGE — LARGE, BALANCED, PREMIUM SPOTLIGHT */}
+      <div className="relative mt-4 sm:mt-6 h-[340px] sm:h-[445px] md:h-[505px] w-full max-w-[1040px] mx-auto overflow-hidden select-none">
+        {/* Sunlit Valencia Golden Studio Backlight Aura */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] rounded-full"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[52%] w-[310px] h-[310px] sm:w-[410px] sm:h-[410px] md:w-[465px] md:h-[465px] rounded-full"
           style={{
             background:
-              'radial-gradient(circle, rgba(245,130,32,0.14) 0%, rgba(21,128,61,0.05) 54%, transparent 74%)',
-            filter: 'blur(20px)',
+              'radial-gradient(circle, rgba(245,130,32,0.22) 0%, rgba(255,196,118,0.12) 42%, rgba(21,128,61,0.04) 64%, transparent 76%)',
+            filter: 'blur(22px)',
+          }}
+        />
+
+        {/* Delicate Architectural Champagne-Brass Halo Ring Echoing the Kiosk Canopy */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[51%] w-[285px] h-[285px] sm:w-[375px] sm:h-[375px] md:w-[425px] md:h-[425px] rounded-full border border-[#B08D57]/25"
+        />
+
+        {/* Soft Studio Plinth Contact Shadow Grounding the Hero Cup */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 bottom-[22px] sm:bottom-[28px] md:bottom-[32px] -translate-x-1/2 w-[210px] sm:w-[270px] md:w-[310px] h-7 rounded-full"
+          style={{
+            background:
+              'radial-gradient(ellipse at center, rgba(120, 62, 16, 0.24) 0%, rgba(120, 62, 16, 0.08) 54%, transparent 78%)',
           }}
         />
 
@@ -142,12 +158,12 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
           type="button"
           onClick={() => handleStep(-1)}
           aria-label={`Previous variant: ${prevVariant.name}`}
-          className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 border border-[#E7E5E4] hover:border-[#F58220] text-[#141413] hover:text-[#F58220] flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+          className="absolute left-0 sm:left-3 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 border border-[#E7E5E4] hover:border-[#F58220] text-[#141413] hover:text-[#F58220] flex items-center justify-center shadow-[0_6px_18px_-6px_rgba(20,20,19,0.14)] transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
 
-        {/* Continuously Mounted 3-Slot Spatial Cups */}
+        {/* Continuously Mounted 3-Slot Balanced Spatial Cups */}
         <div className="relative w-full h-full flex items-center justify-center">
           {MENU_VARIANTS.map((variant, idx) => {
             // Circular slot offset: -1 (Left), 0 (Center), +1 (Right)
@@ -170,17 +186,17 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
                 aria-pressed={isCenter}
                 initial={false}
                 animate={{
-                  x: `${offset * 66}%`,
-                  y: isCenter ? 0 : 12,
-                  scale: isCenter ? 1 : 0.72,
-                  opacity: isCenter ? 1 : 0.58,
+                  x: `${offset * 56}%`,
+                  y: isCenter ? -6 : 26,
+                  scale: isCenter ? 1 : 0.65,
+                  opacity: isCenter ? 1 : 0.5,
                 }}
                 whileHover={
                   isCenter
                     ? undefined
                     : {
-                        scale: 0.77,
-                        opacity: 0.88,
+                        scale: 0.71,
+                        opacity: 0.86,
                       }
                 }
                 transition={
@@ -188,17 +204,17 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
                     ? { duration: 0.16 }
                     : {
                         type: 'spring',
-                        stiffness: 210,
+                        stiffness: 205,
                         damping: 26,
-                        mass: 0.88,
+                        mass: 0.9,
                       }
                 }
                 style={{ zIndex }}
-                className={`absolute w-[205px] sm:w-[255px] md:w-[285px] flex flex-col items-center focus-visible:outline-none group ${
+                className={`absolute w-[315px] sm:w-[435px] md:w-[500px] flex flex-col items-center focus-visible:outline-none group ${
                   isCenter ? 'cursor-default' : 'cursor-pointer'
                 }`}
               >
-                <div className="relative w-full aspect-[39/40] flex items-center justify-center">
+                <div className="relative w-full aspect-[6/5] flex items-center justify-center">
                   {!imgErrors[variant.id] ? (
                     <img
                       src={variant.image}
@@ -211,8 +227,8 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
                       }
                       className={`w-full h-full object-contain pointer-events-none select-none transition-[filter] duration-300 ${
                         isCenter
-                          ? 'drop-shadow-[0_14px_18px_rgba(20,20,19,0.12)]'
-                          : 'drop-shadow-[0_8px_12px_rgba(20,20,19,0.07)]'
+                          ? 'drop-shadow-[0_22px_28px_rgba(160,72,12,0.18)]'
+                          : 'drop-shadow-[0_10px_14px_rgba(20,20,19,0.08)]'
                       }`}
                     />
                   ) : (
@@ -227,12 +243,12 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
                   )}
                 </div>
 
-                {/* Subtle caption under peeking side cups */}
+                {/* Subtle caption under flanking side cups */}
                 <span
-                  className={`mt-1 text-[11px] font-medium tracking-tight transition-opacity duration-200 ${
+                  className={`mt-1 text-xs font-medium tracking-tight transition-opacity duration-200 ${
                     isCenter
                       ? 'opacity-0 pointer-events-none'
-                      : 'opacity-80 group-hover:opacity-100 text-[#78716C] group-hover:text-[#141413]'
+                      : 'opacity-85 group-hover:opacity-100 text-[#57534E] group-hover:text-[#141413]'
                   }`}
                 >
                   {variant.name}
@@ -247,13 +263,13 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
           type="button"
           onClick={() => handleStep(1)}
           aria-label={`Next variant: ${nextVariant.name}`}
-          className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 border border-[#E7E5E4] hover:border-[#F58220] text-[#141413] hover:text-[#F58220] flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+          className="absolute right-0 sm:right-3 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 border border-[#E7E5E4] hover:border-[#F58220] text-[#141413] hover:text-[#F58220] flex items-center justify-center shadow-[0_6px_18px_-6px_rgba(20,20,19,0.14)] transition-colors cursor-pointer"
         >
           <ChevronRight className="w-5 h-5" />
         </button>
       </div>
 
-      {/* 3. BELOW THE CUP — PRODUCT NAME, DESCRIPTION & 3 ICON-LED INFO BLOCKS */}
+      {/* 3. BELOW THE CUP — BALANCED FORMULATION IDENTITY & 3 EQUAL ICON-LED BLOCKS */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeVariant.id}
@@ -261,21 +277,23 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-5 pt-6 border-t border-[#E7E5E4] max-w-5xl mx-auto space-y-6"
+          className="mt-4 pt-7 border-t border-[#E7E5E4] max-w-5xl mx-auto space-y-7"
         >
-          {/* Product Name & Description */}
-          <div className="text-center space-y-2.5">
-            <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-[#57534E]">
+          {/* Product Name, Formulation Metadata & Description */}
+          <div className="text-center space-y-3">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm text-[#57534E]">
               <span className="font-semibold text-[#F58220]">{activeVariant.rankTag}</span>
               <span aria-hidden="true">·</span>
-              <span className="tabular-nums-mono">{activeVariant.volume}</span>
+              <span className="tabular-nums-mono font-medium text-[#141413]">
+                {activeVariant.volume}
+              </span>
               <span aria-hidden="true">·</span>
               <span className="font-medium text-[#15803D]">{activeVariant.highlights[0]}</span>
               <span aria-hidden="true">·</span>
               <span>{activeVariant.highlights[1]}</span>
             </div>
 
-            <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#141413]">
+            <h3 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#141413]">
               {activeVariant.name}
             </h3>
 
@@ -284,10 +302,10 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
             </p>
           </div>
 
-          {/* 3 Equal Icon-Led Blocks: Nutrition & Fiber | Inside the Cup | Travel-Ready Cup */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+          {/* 3 Equal-Height Icon-Led Blocks: Nutrition & Fiber | Inside the Cup | Spill-Proof & Travel-Ready */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch text-left">
             {/* Block 1: Nutrition & Fiber Notes */}
-            <div className="rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4] p-5 flex flex-col gap-3">
+            <div className="rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4] p-5 sm:p-6 flex flex-col gap-3">
               <div className="flex items-center gap-2.5">
                 <span className="w-8 h-8 rounded-lg bg-[#ECFDF3] border border-[#BBF7D0] text-[#15803D] flex items-center justify-center shrink-0">
                   <Leaf className="w-4 h-4" />
@@ -302,14 +320,14 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
             </div>
 
             {/* Block 2: Inside the Cup */}
-            <div className="rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4] p-5 flex flex-col gap-3">
+            <div className="rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4] p-5 sm:p-6 flex flex-col gap-3">
               <div className="flex items-center gap-2.5">
                 <span className="w-8 h-8 rounded-lg bg-[#FFF4EA] border border-[#FED7AA] text-[#F58220] flex items-center justify-center shrink-0">
                   <CupSoda className="w-4 h-4" />
                 </span>
                 <p className="text-xs font-semibold text-[#141413]">Inside the Cup</p>
               </div>
-              <ul className="space-y-1.5 text-xs sm:text-sm text-[#57534E]">
+              <ul className="space-y-2 text-xs sm:text-sm text-[#57534E]">
                 {activeVariant.ingredients.map((ing) => (
                   <li key={ing} className="leading-snug">
                     · {ing}
@@ -319,7 +337,7 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
             </div>
 
             {/* Block 3: Spill-Proof, Kids-Safe & Travel-Ready Cup */}
-            <div className="rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4] p-5 flex flex-col gap-3">
+            <div className="rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4] p-5 sm:p-6 flex flex-col gap-3">
               <div className="flex items-center gap-2.5">
                 <span className="w-8 h-8 rounded-lg bg-[#FFF4EA] border border-[#FED7AA] text-[#F58220] flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-4 h-4" />
@@ -348,7 +366,7 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
       </AnimatePresence>
 
       {/* Carousel Position Indicators */}
-      <div className="mt-6 flex items-center justify-center gap-2" aria-label="Carousel slide indicators">
+      <div className="mt-7 flex items-center justify-center gap-2" aria-label="Carousel slide indicators">
         {MENU_VARIANTS.map((variant, idx) => {
           const isActive = idx === activeIndex;
           return (
@@ -359,7 +377,7 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
               aria-label={`View ${variant.name}`}
               aria-current={isActive ? 'true' : undefined}
               className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                isActive ? 'w-8 bg-[#F58220]' : 'w-2.5 bg-[#D6D3D1] hover:bg-[#A8A29E]'
+                isActive ? 'w-9 bg-[#F58220]' : 'w-2.5 bg-[#D6D3D1] hover:bg-[#A8A29E]'
               }`}
             />
           );
