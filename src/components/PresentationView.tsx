@@ -356,7 +356,7 @@ export function PresentationView({
             <div>
               <p className="text-[11px] font-medium text-[#78716C]">Concourse Footprint</p>
               <p className="tabular-nums-mono text-xl sm:text-2xl font-bold text-[#141413]">
-                80 sq ft <span className="text-xs font-normal text-[#78716C]">· ₹18.5L CapEx</span>
+                80 sq ft <span className="text-xs font-normal text-[#78716C]">· ₹28.5L CapEx</span>
               </p>
             </div>
           </div>
@@ -606,10 +606,10 @@ export function PresentationView({
                   Machines dispense. <span className="text-[#F58220]">Humans care.</span>
                 </h2>
                 <p className="text-[15px] sm:text-base text-[#57534E] leading-relaxed">
-                  Terminals surround travelers with humming metal boxes that drop bottled sugar
-                  without a heartbeat. We built Citraaha because we genuinely care for your
-                  health—real people looking you in the eye as they wash, press, and hand you
-                  living fruit.
+                  Terminals surround travelers with humming metal boxes that dispense bottled sugar
+                  without a heartbeat. We are socially responsible for meaningful employment and
+                  inclusivity—we are not robots. Citraaha is built around real people looking you in
+                  the eye as they wash, press, and hand you living fruit.
                 </p>
               </div>
 
@@ -789,7 +789,7 @@ export function PresentationView({
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-[#78716C]">CapEx Payback (₹18.5L)</p>
+                    <p className="text-xs text-[#78716C]">CapEx Payback (₹28.5L)</p>
                     <p className="tabular-nums-mono text-xl font-bold text-[#F58220]">
                       {paybackMonths !== null ? `${paybackMonths.toFixed(1)} mos` : 'N/A'}
                     </p>
@@ -912,7 +912,7 @@ export function PresentationView({
               <div className="rounded-2xl bg-white/92 border border-[#E7E5E4] p-6">
                 <div className="flex items-baseline justify-between mb-3">
                   <h3 className="font-display text-base font-bold text-[#141413]">
-                    Fixed Monthly Overhead
+                    Estimated Fixed Monthly Overhead
                   </h3>
                   <span className="tabular-nums-mono text-base font-bold text-[#D96B0C]">
                     {formatINR(FINANCIAL_CONSTANTS.monthlyFixed)}

@@ -97,9 +97,10 @@ export function OriginSection() {
               We care deeply for your health—and nourishment should never feel robotic.
             </h3>
             <p className="text-sm sm:text-[15px] text-[#57534E] leading-relaxed">
-              Airports are crowded with emotionless vending machines dispensing packaged drinks
-              without care. Citraaha is deliberately built around real people—washing, cold-pressing,
-              and handing you pure citrus nutrition eye-to-eye with genuine warmth and pride.
+              Airports are crowded with emotionless vending robots dispensing packaged drinks
+              without care. We are socially responsible for meaningful employment and
+              inclusivity—deliberately building Citraaha around real people who wash, cold-press,
+              and hand you pure citrus nutrition eye-to-eye with genuine warmth and pride.
             </p>
           </div>
           <div className="flex items-center gap-6 shrink-0 border-t md:border-t-0 md:border-l border-[#E7E5E4] pt-4 md:pt-0 md:pl-6">

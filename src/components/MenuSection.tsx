@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  CupSoda,
+  Droplets,
+  Leaf,
+  Plane,
+  ShieldCheck,
+  Smile,
+} from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { MENU_VARIANTS, TerminalKey } from '../data/citraahaData';
 
@@ -7,13 +16,31 @@ interface InteractiveMenuGridProps {
   terminal?: TerminalKey;
 }
 
+const CUP_TRAVEL_FEATURES = [
+  {
+    icon: Droplets,
+    title: 'Spill-Proof',
+    detail: 'Snap-lock lid with red heart stopper prevents leaks at the gate.',
+  },
+  {
+    icon: Smile,
+    title: 'Kids-Safe',
+    detail: 'Thickened, BPA-free, shatter-free frosted PP with smooth rim.',
+  },
+  {
+    icon: Plane,
+    title: 'Perfect for Travel',
+    detail: 'Easy-grip U-base built for boarding walks and tray tables.',
+  },
+];
+
 /**
  * Interactive Carousel Product Display:
  * - Top Variant Menu Bar for switching variants
- * - Continuous 3-slot mounted spring carousel keeping all 3 frosted PP cups
- *   tightly grouped with seamless background blending (mix-blend-multiply on pure white)
- * - Smooth spring transitions between Left / Center / Right positions with zero unmount flash
- * - Below the cup: Product Name, Description, and Nutrition & Fiber Notes (no prices)
+ * - Continuous 3-slot mounted spring carousel using true transparent PNG cup renders
+ *   positioned tightly together with smooth Left / Center / Right spring gliding
+ * - Below the cup: Product Name, Description, and 3 icon-led blocks:
+ *   (1) Nutrition & Fiber Notes, (2) Inside the Cup, (3) Travel-Ready Cup (Spill-Proof, Kids-Safe, Travel)
  */
 export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -52,7 +79,7 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
   return (
     <div
       onKeyDown={handleKeyDown}
-      className="rounded-3xl bg-white border border-[#E7E5E4] px-4 py-7 sm:px-8 sm:py-10 shadow-[0_6px_30px_-14px_rgba(20,20,19,0.06)]"
+      className="rounded-3xl bg-white/95 border border-[#E7E5E4] px-4 py-7 sm:px-8 sm:py-10 shadow-[0_6px_30px_-14px_rgba(20,20,19,0.06)]"
     >
       {/* 1. TOP VARIANT MENU BAR */}
       <div className="flex justify-center">
@@ -97,8 +124,19 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
         </div>
       </div>
 
-      {/* 2. TIGHT CONTINUOUS 3-CUP CAROUSEL STAGE (PURE WHITE SEAMLESS BLEND) */}
-      <div className="relative mt-4 sm:mt-6 h-[270px] sm:h-[330px] md:h-[355px] w-full max-w-[780px] mx-auto overflow-hidden select-none">
+      {/* 2. TIGHT CONTINUOUS 3-CUP CAROUSEL STAGE (TRUE TRANSPARENT PNGs) */}
+      <div className="relative mt-4 sm:mt-6 h-[270px] sm:h-[325px] md:h-[350px] w-full max-w-[760px] mx-auto overflow-hidden select-none">
+        {/* Soft warm studio glow centered behind the hero cup */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(245,130,32,0.14) 0%, rgba(21,128,61,0.05) 54%, transparent 74%)',
+            filter: 'blur(20px)',
+          }}
+        />
+
         {/* Left Carousel Arrow */}
         <button
           type="button"
@@ -132,17 +170,17 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
                 aria-pressed={isCenter}
                 initial={false}
                 animate={{
-                  x: `${offset * 62}%`,
-                  y: isCenter ? 0 : 10,
+                  x: `${offset * 66}%`,
+                  y: isCenter ? 0 : 12,
                   scale: isCenter ? 1 : 0.72,
-                  opacity: isCenter ? 1 : 0.56,
+                  opacity: isCenter ? 1 : 0.58,
                 }}
                 whileHover={
                   isCenter
                     ? undefined
                     : {
                         scale: 0.77,
-                        opacity: 0.86,
+                        opacity: 0.88,
                       }
                 }
                 transition={
@@ -156,19 +194,11 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
                       }
                 }
                 style={{ zIndex }}
-                className={`absolute w-[215px] sm:w-[270px] md:w-[300px] flex flex-col items-center focus-visible:outline-none group ${
+                className={`absolute w-[205px] sm:w-[255px] md:w-[285px] flex flex-col items-center focus-visible:outline-none group ${
                   isCenter ? 'cursor-default' : 'cursor-pointer'
                 }`}
               >
-                <div
-                  className="relative w-full aspect-square flex items-center justify-center"
-                  style={{
-                    WebkitMaskImage:
-                      'radial-gradient(ellipse 88% 92% at 50% 50%, #000 78%, transparent 100%)',
-                    maskImage:
-                      'radial-gradient(ellipse 88% 92% at 50% 50%, #000 78%, transparent 100%)',
-                  }}
-                >
+                <div className="relative w-full aspect-[39/40] flex items-center justify-center">
                   {!imgErrors[variant.id] ? (
                     <img
                       src={variant.image}
@@ -179,7 +209,11 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
                       onError={() =>
                         setImgErrors((prev) => ({ ...prev, [variant.id]: true }))
                       }
-                      className="w-full h-full object-contain mix-blend-multiply pointer-events-none select-none"
+                      className={`w-full h-full object-contain pointer-events-none select-none transition-[filter] duration-300 ${
+                        isCenter
+                          ? 'drop-shadow-[0_14px_18px_rgba(20,20,19,0.12)]'
+                          : 'drop-shadow-[0_8px_12px_rgba(20,20,19,0.07)]'
+                      }`}
                     />
                   ) : (
                     <div className="p-6 text-center">
@@ -219,7 +253,7 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
         </button>
       </div>
 
-      {/* 3. BELOW THE CUP — PRODUCT NAME, DESCRIPTION & NUTRITION & FIBER NOTES */}
+      {/* 3. BELOW THE CUP — PRODUCT NAME, DESCRIPTION & 3 ICON-LED INFO BLOCKS */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeVariant.id}
@@ -227,7 +261,7 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-5 pt-6 border-t border-[#E7E5E4] max-w-3xl mx-auto space-y-6"
+          className="mt-5 pt-6 border-t border-[#E7E5E4] max-w-5xl mx-auto space-y-6"
         >
           {/* Product Name & Description */}
           <div className="text-center space-y-2.5">
@@ -250,25 +284,63 @@ export function InteractiveMenuGrid(_props: InteractiveMenuGridProps) {
             </p>
           </div>
 
-          {/* Nutrition & Fiber Notes Panel */}
-          <div className="rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4] p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5 text-left">
-            <div className="md:col-span-7 space-y-2">
-              <p className="text-xs font-semibold text-[#15803D]">
-                Nutrition &amp; Fiber Notes
-              </p>
+          {/* 3 Equal Icon-Led Blocks: Nutrition & Fiber | Inside the Cup | Travel-Ready Cup */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+            {/* Block 1: Nutrition & Fiber Notes */}
+            <div className="rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4] p-5 flex flex-col gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 rounded-lg bg-[#ECFDF3] border border-[#BBF7D0] text-[#15803D] flex items-center justify-center shrink-0">
+                  <Leaf className="w-4 h-4" />
+                </span>
+                <p className="text-xs font-semibold text-[#15803D]">
+                  Nutrition &amp; Fiber Notes
+                </p>
+              </div>
               <p className="text-sm text-[#141413] leading-relaxed">
                 {activeVariant.fiberNote}
               </p>
             </div>
 
-            <div className="md:col-span-5 md:border-l md:border-[#E7E5E4] md:pl-5 space-y-2">
-              <p className="text-xs font-semibold text-[#57534E]">Inside the Cup</p>
+            {/* Block 2: Inside the Cup */}
+            <div className="rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4] p-5 flex flex-col gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 rounded-lg bg-[#FFF4EA] border border-[#FED7AA] text-[#F58220] flex items-center justify-center shrink-0">
+                  <CupSoda className="w-4 h-4" />
+                </span>
+                <p className="text-xs font-semibold text-[#141413]">Inside the Cup</p>
+              </div>
               <ul className="space-y-1.5 text-xs sm:text-sm text-[#57534E]">
                 {activeVariant.ingredients.map((ing) => (
                   <li key={ing} className="leading-snug">
                     · {ing}
                   </li>
                 ))}
+              </ul>
+            </div>
+
+            {/* Block 3: Spill-Proof, Kids-Safe & Travel-Ready Cup */}
+            <div className="rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4] p-5 flex flex-col gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 rounded-lg bg-[#FFF4EA] border border-[#FED7AA] text-[#F58220] flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-4 h-4" />
+                </span>
+                <p className="text-xs font-semibold text-[#141413]">
+                  Spill-Proof &amp; Travel-Ready
+                </p>
+              </div>
+              <ul className="space-y-2.5">
+                {CUP_TRAVEL_FEATURES.map((feat) => {
+                  const Icon = feat.icon;
+                  return (
+                    <li key={feat.title} className="flex items-start gap-2.5">
+                      <Icon className="w-3.5 h-3.5 text-[#F58220] shrink-0 mt-0.5" />
+                      <p className="text-xs text-[#57534E] leading-snug">
+                        <span className="font-semibold text-[#141413]">{feat.title}:</span>{' '}
+                        {feat.detail}
+                      </p>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

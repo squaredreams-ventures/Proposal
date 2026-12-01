@@ -221,7 +221,7 @@ export function FinancialsSection({ terminal, onTerminalChange }: FinancialsSect
             </div>
             <div>
               <p className="text-xs text-[#78716C] mb-1">Estimated CapEx</p>
-              <p className="tabular-nums-mono text-2xl font-bold text-[#141413]">₹18,50,000</p>
+              <p className="tabular-nums-mono text-2xl font-bold text-[#141413]">₹28,50,000</p>
             </div>
           </div>
 
@@ -233,7 +233,7 @@ export function FinancialsSection({ terminal, onTerminalChange }: FinancialsSect
                   Live Daily Volume Simulator
                 </h3>
                 <p className="text-xs sm:text-sm text-[#57534E] mt-0.5">
-                  Stress-test monthly profit and ₹18,50,000 CapEx payback against ₹2,73,000/mo fixed overhead.
+                  Stress-test monthly profit and ₹28,50,000 CapEx payback against ₹2,73,000/mo fixed overhead.
                 </p>
               </div>
               <div className="px-4 py-2 rounded-lg bg-white border border-[#E7E5E4] shrink-0">
@@ -271,7 +271,7 @@ export function FinancialsSection({ terminal, onTerminalChange }: FinancialsSect
                 </p>
               </div>
               <div className="lg:border-l lg:border-[#E7E5E4] lg:pl-6">
-                <p className="text-xs text-[#78716C] mb-1">CapEx Payback (₹18.5L)</p>
+                <p className="text-xs text-[#78716C] mb-1">CapEx Payback (₹28.5L)</p>
                 <p className="tabular-nums-mono text-2xl font-bold text-[#F58220]">
                   {paybackMonths !== null ? `${paybackMonths.toFixed(1)} mos` : 'N/A'}
                 </p>
@@ -342,7 +342,7 @@ export function FinancialsSection({ terminal, onTerminalChange }: FinancialsSect
 
             <div className="lg:col-span-4 rounded-xl bg-white/88 border border-[#E7E5E4] p-6">
               <h3 className="font-display text-lg font-bold text-[#141413] mb-4">
-                Fixed Cost Baseline
+                Estimated Fixed Monthly Overhead
               </h3>
               <dl className="space-y-3 text-sm">
                 {FINANCIAL_CONSTANTS.fixedBreakdown.map((item) => (
@@ -368,7 +368,7 @@ export function FinancialsSection({ terminal, onTerminalChange }: FinancialsSect
                 </div>
                 <div className="flex justify-between text-xs text-[#78716C]">
                   <dt>Startup CapEx</dt>
-                  <dd className="tabular-nums-mono font-semibold text-[#141413]">₹18,50,000</dd>
+                  <dd className="tabular-nums-mono font-semibold text-[#141413]">₹28,50,000</dd>
                 </div>
               </dl>
             </div>

@@ -2,9 +2,9 @@ import pillarTransparencyImg from '../assets/images/pillar_transparency_triball_
 import pillarHumanCentricImg from '../assets/images/pillar_human_centric_1796039745859.jpg';
 import pillarGlobalHarvestImg from '../assets/images/pillar_global_harvest_1796039747458.jpg';
 import pillarHealthCareImg from '../assets/images/pillar_health_care_1796039747157.jpg';
-import menuPureSqueezeImg from '../assets/images/pp_cup_pure_squeeze_1796048531996_clean.jpg';
-import menuChiaBasilImg from '../assets/images/pp_cup_chia_basil_1796048534857_clean.jpg';
-import menuGingerZestImg from '../assets/images/pp_cup_ginger_zest_1796048533579_clean.jpg';
+import menuPureSqueezeImg from '../assets/images/pp_cup_pure_squeeze_transparent.png';
+import menuChiaBasilImg from '../assets/images/pp_cup_chia_basil_transparent.png';
+import menuGingerZestImg from '../assets/images/pp_cup_ginger_zest_transparent.png';
 
 export type TerminalKey = 'domestic' | 'international';
 
@@ -40,10 +40,10 @@ export const FINANCIAL_CONSTANTS = {
   weightedVarCost: 113.1, // 55% @ ₹105 + 27.5% @ ₹123 + 17.5% @ ₹123
   monthlyFixed: 273000,
   dailyFixed: 273000 / 30,
-  capex: 1850000,
+  capex: 2850000,
   fixedBreakdown: [
-    { label: 'Airport Rent (80 sq ft @ ₹2,600)', amount: 208000 },
-    { label: 'Staff Payroll (2 × ₹25,000)', amount: 50000 },
+    { label: 'Airport Rent', amount: 208000 },
+    { label: 'Staff Payroll', amount: 50000 },
     { label: 'Utilities & Maintenance', amount: 15000 },
   ],
   scenarios: [
@@ -80,7 +80,8 @@ export const BRAND_PILLARS: BrandPillar[] = [
   {
     number: '02',
     title: 'Human-Centric, Not Robotic',
-    summary: 'Warm eye-to-eye hospitality from real people—never cold vending machines dispensing products without emotion.',
+    summary:
+      'We are socially responsible for meaningful employment and inclusivity—delivering warm, eye-to-eye hospitality from real people, never emotionless robots.',
     image: pillarHumanCentricImg,
     imageAlt:
       'Smiling Citraaha barista in a crisp ivory apron handing a freshly pressed glass of Valencia orange juice across a warm oak airport counter to a traveler',
@@ -478,9 +479,9 @@ export const DEFAULT_PITCH_STATE: PitchDeckState = {
     {
       id: 'payback',
       label: 'Target Payback Period',
-      value: '5.1 mos',
+      value: '7.8 mos',
       unitNote: 'At 90 cups/day Domestic base',
-      context: 'Drops to 2.9 months in International concourses.',
+      context: 'Drops to 4.5 months in International concourses.',
     },
     {
       id: 'economics',
@@ -493,7 +494,7 @@ export const DEFAULT_PITCH_STATE: PitchDeckState = {
       id: 'footprint',
       label: 'Compact Kiosk Footprint',
       value: '80 sq ft',
-      unitNote: '₹18,50,000 est. startup CapEx',
+      unitNote: '₹28,50,000 est. startup CapEx',
       context: 'Open walk-in oak deck with 6 ft curved glass wall & citrus halo.',
     },
   ],
@@ -504,14 +505,14 @@ export const DEFAULT_PITCH_STATE: PitchDeckState = {
     initials: 'SM',
     linkedinUrl: 'https://www.linkedin.com/in/sreenivasmajji',
     background:
-      'An IT professional and designer whose extensive travels across global hubs sparked a deep appreciation for thoughtful hospitality, honest ingredients, and human-centered design—bringing those lessons home to reimagine airport refreshment in India.',
-    bio: 'Building India’s most transparent airport cold-pressed citrus concept—rooted in genuine care for travelers’ health and warm, human-centric hospitality rather than robotic machines that serve without emotion.',
+      'A problem solver at heart—having spent years solving digital problems for consumers while traveling across global hubs. Human-centric design solutions with aesthetic solutioning are my core competencies, now brought home to reimagine airport refreshment in India.',
+    bio: 'Building India’s most transparent airport cold-pressed citrus concept—rooted in genuine care for travelers’ health, social responsibility for employment and inclusivity, and warm human hospitality.',
     conviction:
       'Every traveler deserves to watch real fruit become real nourishment in 30 seconds—zero concentrates, zero hidden drama.',
   },
 };
 
-export const PITCH_STORAGE_KEY = 'citraaha_pitch_deck_v6';
+export const PITCH_STORAGE_KEY = 'citraaha_pitch_deck_v8';
 
 export function loadPitchState(): PitchDeckState {
   if (typeof window === 'undefined') return DEFAULT_PITCH_STATE;
