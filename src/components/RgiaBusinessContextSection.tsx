@@ -269,19 +269,73 @@ function HealthBenefitsThinDonut() {
 
 export function RgiaBusinessContextSection() {
   const [dailyCups, setDailyCups] = useState<number>(100);
+  const [baseRentInput, setBaseRentInput] = useState<string>(String(BASE_MINIMUM_RENT));
+  const [revShareInput, setRevShareInput] = useState<string>('');
   const [healthImgError, setHealthImgError] = useState(false);
   const [valenciaImgError, setValenciaImgError] = useState(false);
 
   const monthlyCups = dailyCups * 30;
   const projectedMonthlyRevenue = monthlyCups * AVG_SELLING_PRICE_EX_GST;
-  const revenueToRentRatio = projectedMonthlyRevenue / BASE_MINIMUM_RENT;
   const captureLow = ((dailyCups / 8500) * 100).toFixed(1);
   const captureHigh = ((dailyCups / 7500) * 100).toFixed(1);
 
-  const revenueBarPercent = Math.min(100, (projectedMonthlyRevenue / MAX_MONTHLY_REVENUE) * 100);
-  const rentBarPercent = (BASE_MINIMUM_RENT / MAX_MONTHLY_REVENUE) * 100; // 11.1%
+  const parsedBaseRent = Number(baseRentInput.replace(/,/g, '').trim());
+  const baseRent =
+    baseRentInput.trim() === '' || Number.isNaN(parsedBaseRent)
+      ? 0
+      : Math.max(0, parsedBaseRent);
+
+  const parsedRevShare = Number(revShareInput.trim());
+  const hasRevShare =
+    revShareInput.trim() !== '' && !Number.isNaN(parsedRevShare) && parsedRevShare > 0;
+  const revSharePct = hasRevShare ? Math.min(100, Math.max(0, parsedRevShare)) : null;
+
+  const revShareMonthlyPayout =
+    revSharePct !== null ? projectedMonthlyRevenue * (revSharePct / 100) : null;
+  const effectiveMonthlyPayout =
+    revShareMonthlyPayout !== null ? Math.max(baseRent, revShareMonthlyPayout) : baseRent;
+  const isRevShareTriggered =
+    revShareMonthlyPayout !== null && revShareMonthlyPayout > baseRent;
+  const revShareUpside =
+    isRevShareTriggered && revShareMonthlyPayout !== null
+      ? revShareMonthlyPayout - baseRent
+      : 0;
+  const crossoverDailyCups =
+    revSharePct !== null && revSharePct > 0 && baseRent > 0
+      ? Math.ceil(baseRent / (30 * AVG_SELLING_PRICE_EX_GST * (revSharePct / 100)))
+      : null;
+
+  const revenueToPayoutRatio =
+    effectiveMonthlyPayout > 0 ? projectedMonthlyRevenue / effectiveMonthlyPayout : null;
+
+  const chartMaxScale = Math.max(
+    MAX_MONTHLY_REVENUE,
+    projectedMonthlyRevenue,
+    effectiveMonthlyPayout
+  );
+  const revenueBarPercent = Math.min(100, (projectedMonthlyRevenue / chartMaxScale) * 100);
+  const payoutBarPercent = Math.min(100, (effectiveMonthlyPayout / chartMaxScale) * 100);
   const sliderFillPercent =
     ((dailyCups - MIN_DAILY_CUPS) / (MAX_DAILY_CUPS - MIN_DAILY_CUPS)) * 100;
+
+  const handleBaseRentChange = (raw: string) => {
+    const cleaned = raw.replace(/[^0-9]/g, '');
+    setBaseRentInput(cleaned);
+  };
+
+  const handleRevShareChange = (raw: string) => {
+    const cleaned = raw.replace(/[^0-9.]/g, '');
+    const parts = cleaned.split('.');
+    const normalized = parts.length > 2 ? `${parts[0]}.${parts.slice(1).join('')}` : cleaned;
+    if (normalized === '') {
+      setRevShareInput('');
+      return;
+    }
+    const num = Number(normalized);
+    if (!Number.isNaN(num) && num <= 100) {
+      setRevShareInput(normalized);
+    }
+  };
 
   return (
     <section
@@ -372,7 +426,7 @@ export function RgiaBusinessContextSection() {
               <div className="space-y-1.5">
                 <p className="text-xs font-medium text-[#78716C]">Base Minimum Rent Benchmark</p>
                 <p className="tabular-nums-mono text-2xl sm:text-[28px] font-bold tracking-tight leading-none text-[#15803D]">
-                  ₹2,00,000/mo
+                  {formatINR(baseRent)}/mo
                 </p>
                 <p className="text-xs font-semibold text-[#141413] pt-0.5">
                   ~100 sq. ft. (10 sq. m.) footprint
@@ -416,9 +470,11 @@ export function RgiaBusinessContextSection() {
                 </div>
                 <div className="text-left sm:text-right">
                   <p className="tabular-nums-mono text-xl sm:text-2xl font-bold text-[#15803D]">
-                    {revenueToRentRatio.toFixed(1)}×
+                    {revenueToPayoutRatio !== null ? `${revenueToPayoutRatio.toFixed(1)}×` : '—'}
                   </p>
-                  <p className="text-[11px] text-[#78716C]">Revenue-to-base-rent ratio</p>
+                  <p className="text-[11px] text-[#78716C]">
+                    {isRevShareTriggered ? 'Revenue-to-payout ratio' : 'Revenue-to-base-rent ratio'}
+                  </p>
                 </div>
               </div>
 
@@ -488,9 +544,86 @@ export function RgiaBusinessContextSection() {
                     );
                   })}
                 </div>
+
+                {/* Editable Base Minimum Rent & Blank Revenue Share % Inputs (Whichever Is Higher) */}
+                <div className="pt-4 border-t border-[#E7E5E4] grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="rgia-base-rent-input"
+                        className="text-xs font-semibold text-[#141413]"
+                      >
+                        Base Minimum Rent (₹ / mo)
+                      </label>
+                      {baseRent !== BASE_MINIMUM_RENT && (
+                        <button
+                          type="button"
+                          onClick={() => setBaseRentInput(String(BASE_MINIMUM_RENT))}
+                          className="text-[11px] font-medium text-[#78716C] hover:text-[#F58220] transition-colors cursor-pointer"
+                        >
+                          Reset
+                        </button>
+                      )}
+                    </div>
+                    <div className="relative flex items-center">
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-3 text-xs font-semibold text-[#78716C]"
+                      >
+                        ₹
+                      </span>
+                      <input
+                        id="rgia-base-rent-input"
+                        type="text"
+                        inputMode="numeric"
+                        value={baseRentInput}
+                        onChange={(e) => handleBaseRentChange(e.target.value)}
+                        placeholder="200000"
+                        className="w-full rounded-lg border border-[#E7E5E4] bg-white pl-7 pr-3 py-2 tabular-nums-mono text-sm font-semibold text-[#141413] placeholder:text-[#A8A29E] focus:outline-none focus:ring-2 focus:ring-[#F58220] focus:border-[#F58220]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="rgia-rev-share-input"
+                        className="text-xs font-semibold text-[#141413]"
+                      >
+                        Revenue Share % (Whichever Is Higher)
+                      </label>
+                      {revShareInput !== '' && (
+                        <button
+                          type="button"
+                          onClick={() => setRevShareInput('')}
+                          className="text-[11px] font-medium text-[#78716C] hover:text-[#F58220] transition-colors cursor-pointer"
+                        >
+                          Clear
+                        </button>
+                      )}
+                    </div>
+                    <div className="relative flex items-center">
+                      <input
+                        id="rgia-rev-share-input"
+                        type="text"
+                        inputMode="decimal"
+                        value={revShareInput}
+                        onChange={(e) => handleRevShareChange(e.target.value)}
+                        placeholder="Enter %"
+                        className="w-full rounded-lg border border-[#E7E5E4] bg-white pl-3 pr-8 py-2 tabular-nums-mono text-sm font-semibold text-[#141413] placeholder:text-[#A8A29E] focus:outline-none focus:ring-2 focus:ring-[#F58220] focus:border-[#F58220]"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-3 text-xs font-semibold text-[#78716C]"
+                      >
+                        %
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              {/* Proportional Comparison Bars (scaled to ₹18L peak axis so dragging visibly moves the bar) */}
+              {/* Proportional Comparison Bars (live synced to cups, base rent & revenue share %) */}
               <div className="space-y-4">
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs sm:text-sm">
@@ -515,21 +648,60 @@ export function RgiaBusinessContextSection() {
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs sm:text-sm">
                     <span className="font-semibold text-[#141413]">
-                      Base Minimum Rent Benchmark
-                      <span className="font-normal text-[#78716C] ml-1.5">
-                        (~100 sq. ft. / 10 sq. m.)
-                      </span>
+                      {revSharePct !== null
+                        ? 'Monthly Airport Payout'
+                        : 'Base Minimum Rent Benchmark'}
+                      {revSharePct === null ? (
+                        <span className="font-normal text-[#78716C] ml-1.5">
+                          (~100 sq. ft. / 10 sq. m.)
+                        </span>
+                      ) : isRevShareTriggered ? (
+                        <span className="ml-2 text-xs font-semibold text-[#15803D]">
+                          · Revenue Share Triggered ({revSharePct}%)
+                        </span>
+                      ) : (
+                        <span className="ml-2 text-xs font-semibold text-[#57534E]">
+                          · Base Minimum Rent Triggered
+                        </span>
+                      )}
                     </span>
-                    <span className="tabular-nums-mono font-bold text-[#141413] text-sm sm:text-base">
-                      ₹2,00,000 / mo
+                    <span
+                      className={`tabular-nums-mono font-bold text-sm sm:text-base transition-colors ${
+                        isRevShareTriggered ? 'text-[#15803D]' : 'text-[#141413]'
+                      }`}
+                    >
+                      {formatINR(effectiveMonthlyPayout)} / mo
                     </span>
                   </div>
                   <div className="h-3.5 w-full rounded-full bg-[#F3EFEA] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#141413]"
-                      style={{ width: `${rentBarPercent}%` }}
+                      className={`h-full rounded-full transition-[width,background-color] duration-200 ease-out ${
+                        isRevShareTriggered ? 'bg-[#15803D]' : 'bg-[#141413]'
+                      }`}
+                      style={{ width: `${payoutBarPercent}%` }}
                     />
                   </div>
+                  <p className="text-[11px] sm:text-xs text-[#57534E] leading-relaxed">
+                    {revSharePct === null ? (
+                      'Enter any revenue share % above to calculate whichever-is-higher monthly payout as daily cups change.'
+                    ) : isRevShareTriggered && revShareMonthlyPayout !== null ? (
+                      <>
+                        <span className="font-semibold text-[#15803D]">
+                          +{formatINR(revShareUpside)} / mo upside
+                        </span>{' '}
+                        above base minimum rent ({formatINR(baseRent)}) at {revSharePct}% of{' '}
+                        {formatINR(projectedMonthlyRevenue)} monthly sales.
+                      </>
+                    ) : (
+                      <>
+                        Base minimum rent ({formatINR(baseRent)}) is higher than {revSharePct}%
+                        revenue share ({formatINR(revShareMonthlyPayout ?? 0)})
+                        {crossoverDailyCups !== null
+                          ? ` · Revenue share triggers above ${crossoverDailyCups} cups/day.`
+                          : '.'}
+                      </>
+                    )}
+                  </p>
                 </div>
               </div>
 
@@ -537,9 +709,9 @@ export function RgiaBusinessContextSection() {
               <div className="pt-4 border-t border-[#E7E5E4] grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-[#57534E] leading-relaxed">
                 <p>
                   <span className="font-semibold text-[#141413]">Commercial Alignment:</span>{' '}
-                  Benchmarked against ₹2,00,000/month base minimum rent (or applicable revenue-share
-                  terms as finalized in the commercial agreement), generating strong upside revenue
-                  potential for GMR.
+                  Benchmarked against {formatINR(baseRent)}/month base minimum rent (or applicable
+                  revenue-share terms as finalized in the commercial agreement), generating strong
+                  upside revenue potential for GMR.
                 </p>
                 <p>
                   <span className="font-semibold text-[#141413]">Resilient Margin Cushion:</span>{' '}

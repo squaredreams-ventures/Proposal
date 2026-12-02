@@ -499,7 +499,7 @@ export const DEFAULT_PITCH_STATE: PitchDeckState = {
     {
       id: 'footprint',
       label: 'Compact Kiosk Footprint',
-      value: '80 sq ft',
+      value: '100 sq ft',
       unitNote: '₹28,50,000 est. startup CapEx',
       context: 'Open walk-in oak deck with 6 ft curved glass wall & citrus halo.',
     },

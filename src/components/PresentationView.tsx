@@ -36,6 +36,7 @@ import { InteractiveMenuGrid } from './MenuSection';
 import { VolumeStressTestSlider } from './VolumeStressTestSlider';
 import { HeroFloatingOrange3D } from './HeroFloatingOrange3D';
 import { RgiaBusinessContextSection } from './RgiaBusinessContextSection';
+import { VideoDemoAndThankYouSection } from './VideoDemoAndThankYouSection';
 import KIOSK_IMAGE_URL from '../assets/images/citraaha_kiosk_concept_1795967776106.jpg';
 
 // Toggle to `true` to unhide the detailed Concourse Unit Economics section (#pres-numbers)
@@ -216,8 +217,6 @@ export function PresentationView({
   const term = TERMINAL_CONFIGS[terminal];
   const avgCM = term.avgPrice - FINANCIAL_CONSTANTS.weightedVarCost;
   const breakEven = FINANCIAL_CONSTANTS.dailyFixed / avgCM;
-  const profit90 = 90 * avgCM * 30 - FINANCIAL_CONSTANTS.monthlyFixed;
-  const payback90 = FINANCIAL_CONSTANTS.capex / profit90;
 
   const dailyRev = dailyCups * term.avgPrice;
   const monthlyRev = dailyRev * 30;
@@ -289,7 +288,7 @@ export function PresentationView({
               <span className="font-medium text-[#141413]">
                 Thirty seconds of sunlight before thirty thousand feet.
               </span>{' '}
-              Real Valencias, warm human hospitality, and visible craft inside an 80 sq ft airport
+              Real Valencias, warm human hospitality, and visible craft inside a 100 sq ft airport
               kiosk.
             </motion.p>
 
@@ -304,7 +303,7 @@ export function PresentationView({
               </button>
               <button
                 type="button"
-                onClick={() => scrollToId('pres-numbers')}
+                onClick={() => scrollToId('pres-rgia-context')}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#141413] hover:text-[#F58220] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>View Unit Economics</span>
@@ -314,37 +313,8 @@ export function PresentationView({
           </motion.div>
         </div>
 
-        {/* Z-Pattern Bottom Baseline Proof Strip (Full Width) */}
-        <div className="relative z-10 border-t border-[#E7E5E4]/85 bg-white/90">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-5 grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div>
-              <p className="text-[11px] font-medium text-[#78716C]">Entry Pour ({term.label})</p>
-              <p className="tabular-nums-mono text-xl sm:text-2xl font-bold text-[#F58220]">
-                {formatINR(term.prices[0])}
-              </p>
-            </div>
-            <div>
-              <p className="text-[11px] font-medium text-[#78716C]">Daily Break-Even</p>
-              <p className="tabular-nums-mono text-xl sm:text-2xl font-bold text-[#141413]">
-                {breakEven.toFixed(1)}
-                <span className="text-xs font-normal text-[#78716C]"> cups</span>
-              </p>
-            </div>
-            <div>
-              <p className="text-[11px] font-medium text-[#78716C]">Payback @ 90/day</p>
-              <p className="tabular-nums-mono text-xl sm:text-2xl font-bold text-[#15803D]">
-                {payback90.toFixed(1)}
-                <span className="text-xs font-normal text-[#78716C]"> mos</span>
-              </p>
-            </div>
-            <div>
-              <p className="text-[11px] font-medium text-[#78716C]">Concourse Footprint</p>
-              <p className="tabular-nums-mono text-xl sm:text-2xl font-bold text-[#141413]">
-                80 sq ft <span className="text-xs font-normal text-[#78716C]">· ₹28.5L CapEx</span>
-              </p>
-            </div>
-          </div>
-        </div>
+        {/* Balanced bottom breathing space */}
+        <div className="h-12 sm:h-16 shrink-0" aria-hidden="true" />
       </section>
 
       {/* ===================================================================== */}
@@ -1137,6 +1107,11 @@ export function PresentationView({
         </div>
       </section>
 
+      {/* ===================================================================== */}
+      {/* CLOSING VIDEO DEMO & TYPOGRAPHIC THANK YOU FINALE                     */}
+      {/* ===================================================================== */}
+      <VideoDemoAndThankYouSection />
+
       {/* Quiet Milky-White Closing Footer */}
       <footer className="border-t border-[#E7E5E4] bg-milky-mesh-alt py-10">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -1186,6 +1161,13 @@ export function PresentationView({
                 Economics
               </button>
             )}
+            <button
+              type="button"
+              onClick={() => scrollToId('pres-video-demo')}
+              className="hover:text-[#141413] transition-colors cursor-pointer"
+            >
+              Video Demo
+            </button>
             <a
               href="https://www.linkedin.com/in/sreenivasmajji"
               target="_blank"
