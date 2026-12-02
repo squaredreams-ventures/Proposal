@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
 import {
   Building2,
-  CheckCircle2,
   Clock,
+  Cog,
   Droplets,
   Eye,
   Flame,
   HeartPulse,
   Leaf,
   ShieldCheck,
+  Snowflake,
   TrendingUp,
   Zap,
 } from 'lucide-react';
@@ -122,11 +123,96 @@ const DAY_ONE_VARIANTS = [
 ];
 
 const CAPITAL_PILLARS = [
-  'Full ~100 sq. ft. (10 sq. m.) turnkey kiosk build-out',
-  'Enclosed commercial cold storage & cold-chain holding',
-  'High-throughput automated citrus extraction machinery',
-  'End-to-end airside compliance & launch readiness',
+  {
+    icon: Building2,
+    title: 'Turnkey Kiosk Build-Out',
+    detail: 'Full ~100 sq. ft. (10 sq. m.) oak, brushed brass & curved glass concourse architecture.',
+  },
+  {
+    icon: Snowflake,
+    title: 'Commercial Cold Storage',
+    detail: 'Enclosed chilled holding engineered for unbroken 24/7 international flight-bank supply.',
+  },
+  {
+    icon: Cog,
+    title: 'High-Throughput Extraction',
+    detail: 'Commercial-grade automated citrus pressing for clean, zero-mess 25–30 second pours.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Airside Launch Readiness',
+    detail: 'End-to-end terminal compliance, hygiene standards & opening-day commissioning.',
+  },
 ];
+
+function CapitalCommitmentVisualIcon() {
+  return (
+    <svg
+      viewBox="0 0 88 88"
+      className="w-16 h-16 sm:w-[72px] sm:h-[72px] shrink-0"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      {/* Soft warm sunlit plinth */}
+      <rect
+        x="4"
+        y="4"
+        width="80"
+        height="80"
+        rx="20"
+        fill="#FFFFFF"
+        stroke="#E7E5E4"
+        strokeWidth="1.5"
+      />
+      {/* Subtle citrus halo canopy arc */}
+      <path
+        d="M22 30 C28 19, 60 19, 66 30"
+        stroke="#F58220"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M27 33 C32 25, 56 25, 61 33"
+        stroke="#FED7AA"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      {/* Architectural kiosk glass body & oak counter */}
+      <rect
+        x="24"
+        y="35"
+        width="40"
+        height="22"
+        rx="4"
+        fill="#FFF8F1"
+        stroke="#B08D57"
+        strokeWidth="1.75"
+      />
+      <line x1="37" y1="35" x2="37" y2="57" stroke="#E7E5E4" strokeWidth="1.5" />
+      <line x1="51" y1="35" x2="51" y2="57" stroke="#E7E5E4" strokeWidth="1.5" />
+      {/* Base counter deck */}
+      <rect
+        x="20"
+        y="57"
+        width="48"
+        height="11"
+        rx="3.5"
+        fill="#141413"
+      />
+      <line x1="26" y1="62.5" x2="48" y2="62.5" stroke="#B08D57" strokeWidth="2" strokeLinecap="round" />
+      {/* Verified Capital Commitment Emblem Badge */}
+      <circle cx="64" cy="61" r="11" fill="#15803D" stroke="#FFFFFF" strokeWidth="2.5" />
+      <path
+        d="M60.2 57.5 H67.8 M60.2 60.4 H67.4 M61.2 57.5 C64.2 57.5 65.2 59.1 65.2 60.4 C65.2 62 63.8 63 61.2 63 L65.8 66.5"
+        stroke="#FFFFFF"
+        strokeWidth="1.65"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 function HealthBenefitsThinDonut() {
   const [activeSliceId, setActiveSliceId] = useState<string | null>(null);
@@ -468,7 +554,7 @@ export function RgiaBusinessContextSection() {
                     Projected Monthly Revenue vs. Base Minimum Rent
                   </h4>
                 </div>
-                <div className="text-left sm:text-right">
+                <div className="text-left">
                   <p className="tabular-nums-mono text-xl sm:text-2xl font-bold text-[#15803D]">
                     {revenueToPayoutRatio !== null ? `${revenueToPayoutRatio.toFixed(1)}×` : '—'}
                   </p>
@@ -722,35 +808,64 @@ export function RgiaBusinessContextSection() {
             </div>
 
             {/* Right (5 cols): Turnkey ₹28,00,000 Capital Commitment */}
-            <div className="lg:col-span-5 rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4] p-6 sm:p-7 flex flex-col justify-between gap-5">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#F58220]">
-                  <Building2 className="w-3.5 h-3.5" />
-                  <span>Committed Turnkey Deployment</span>
+            <div className="lg:col-span-5 rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4] p-6 sm:p-7 flex flex-col gap-6">
+              {/* Top Header with Architectural Capital Commitment Visual Icon */}
+              <div className="flex items-start gap-4">
+                <CapitalCommitmentVisualIcon />
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#F58220]">
+                    <span>Committed Turnkey Deployment</span>
+                  </div>
+                  <h4 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#141413] leading-tight">
+                    <span className="tabular-nums-mono">₹28,00,000</span>
+                    <span className="block text-sm sm:text-base font-semibold text-[#57534E] mt-0.5">
+                      Capital Commitment
+                    </span>
+                  </h4>
                 </div>
-                <h4 className="font-display text-lg sm:text-xl font-bold text-[#141413]">
-                  ₹28,00,000 Capital Commitment
-                </h4>
-                <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed">
-                  Fully capitalized to deliver an architectural, airport-grade kiosk built for
-                  sustained peak-wave throughput from opening day.
-                </p>
               </div>
 
-              <ul className="space-y-2.5 text-xs sm:text-sm text-[#141413]">
-                {CAPITAL_PILLARS.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 leading-snug">
-                    <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
+              <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed border-b border-[#E7E5E4] pb-5">
+                Fully capitalized to deliver an architectural, airport-grade kiosk engineered for
+                sustained international peak-wave throughput from opening day.
+              </p>
+
+              {/* Structured Icon-Led Capital Scope Rows */}
+              <ul className="space-y-3.5">
+                {CAPITAL_PILLARS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <li key={item.title} className="flex items-start gap-3">
+                      <span className="w-8 h-8 rounded-lg bg-white border border-[#E7E5E4] text-[#F58220] flex items-center justify-center shrink-0 mt-0.5">
+                        <Icon className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs sm:text-sm font-semibold text-[#141413] leading-snug">
+                          {item.title}
+                        </p>
+                        <p className="text-[11px] sm:text-xs text-[#57534E] leading-relaxed mt-0.5">
+                          {item.detail}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
 
-              <div className="pt-3 border-t border-[#E7E5E4] flex items-center justify-between gap-3 text-xs text-[#57534E]">
-                <span>Target Footprint</span>
-                <span className="tabular-nums-mono font-semibold text-[#141413]">
-                  ~100 sq. ft. · 10 sq. m.
-                </span>
+              {/* Balanced Bottom Baseline Footer */}
+              <div className="mt-auto pt-4 border-t border-[#E7E5E4] grid grid-cols-2 gap-4 text-xs">
+                <div>
+                  <span className="block text-[#78716C]">Target Footprint</span>
+                  <span className="tabular-nums-mono font-semibold text-[#141413] mt-0.5 block">
+                    ~100 sq. ft. · 10 sq. m.
+                  </span>
+                </div>
+                <div className="text-right">
+                  <span className="block text-[#78716C]">Deployment Scope</span>
+                  <span className="font-semibold text-[#15803D] mt-0.5 block">
+                    100% Turnkey Ready
+                  </span>
+                </div>
               </div>
             </div>
           </div>
