@@ -20,7 +20,6 @@ import {
   COMPARISON_ROWS,
   DEFAULT_PITCH_STATE,
   DEMAND_FUNNEL,
-  EditableMetric,
   FINANCIAL_CONSTANTS,
   FounderProfile,
   PitchDeckState,
@@ -36,7 +35,11 @@ import { OrangeOdysseyMorphStage } from './OrangeOdysseyMorphStage';
 import { InteractiveMenuGrid } from './MenuSection';
 import { VolumeStressTestSlider } from './VolumeStressTestSlider';
 import { HeroFloatingOrange3D } from './HeroFloatingOrange3D';
+import { RgiaBusinessContextSection } from './RgiaBusinessContextSection';
 import KIOSK_IMAGE_URL from '../assets/images/citraaha_kiosk_concept_1795967776106.jpg';
+
+// Toggle to `true` to unhide the detailed Concourse Unit Economics section (#pres-numbers)
+const SHOW_DETAILED_ECONOMICS_SECTION = false;
 
 interface CreativeChapter {
   id: string;
@@ -185,19 +188,6 @@ export function PresentationView({
     window.setTimeout(() => {
       setSavedToast((prev) => (prev === msg ? '' : prev));
     }, 2400);
-  };
-
-  const handleMetricChange = (
-    id: string,
-    field: keyof Omit<EditableMetric, 'id'>,
-    value: string
-  ) => {
-    setPitchState((prev) => ({
-      ...prev,
-      editableMetrics: prev.editableMetrics.map((item) =>
-        item.id === id ? { ...item, [field]: value } : item
-      ),
-    }));
   };
 
   const handleFounderChange = (field: keyof FounderProfile, value: string) => {
@@ -681,13 +671,19 @@ export function PresentationView({
       </section>
 
       {/* ===================================================================== */}
+      {/* RGIA — INTERNATIONAL DEPARTURES BUSINESS CONTEXT (GMR PROPOSAL)       */}
+      {/* ===================================================================== */}
+      <RgiaBusinessContextSection />
+
+      {/* ===================================================================== */}
       {/* ACT 05: CONCOURSE ECONOMICS (VISUAL SIMULATOR LEFT, NUMBERS RIGHT)    */}
       {/* ===================================================================== */}
-      <section
-        id="pres-numbers"
-        className="py-16 sm:py-24 bg-milky-mesh-alt border-t border-[#E7E5E4]"
-      >
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-12">
+      {SHOW_DETAILED_ECONOMICS_SECTION && (
+        <section
+          id="pres-numbers"
+          className="relative overflow-hidden py-16 sm:py-24 bg-milky-mesh-alt border-t border-[#E7E5E4]"
+        >
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-12 blur-md select-none pointer-events-none">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <div className="space-y-1.5">
               <p className="text-xs font-semibold text-[#F58220]">
@@ -965,7 +961,8 @@ export function PresentationView({
             </table>
           </div>
         </div>
-      </section>
+        </section>
+      )}
 
       {/* ===================================================================== */}
       {/* ACT 06: KIOSK ARCHITECTURE (RENDER LEFT, STORY RIGHT) & FOUNDER       */}
@@ -979,10 +976,10 @@ export function PresentationView({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-1.5">
               <p className="text-xs font-semibold text-[#F58220]">
-                80 sq ft Concourse Architecture &amp; Leadership
+                100 sq ft Concourse Architecture &amp; Leadership
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#141413] text-balance">
-                80 sq ft open kiosk. Built for airport concourses.
+                100 sq ft open kiosk. Built for airport concourses.
               </h2>
             </div>
 
@@ -1076,62 +1073,6 @@ export function PresentationView({
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Live Editable Terminal Highlights */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {pitchState.editableMetrics.map((metric) => (
-              <div
-                key={metric.id}
-                className={`rounded-2xl p-6 border transition-colors ${
-                  isEditing ? 'bg-[#FFFDF9] border-[#F58220]' : 'bg-white/92 border-[#E7E5E4]'
-                }`}
-              >
-                {isEditing ? (
-                  <div className="space-y-2.5">
-                    <input
-                      aria-label="Metric title"
-                      type="text"
-                      value={metric.label}
-                      onChange={(e) => handleMetricChange(metric.id, 'label', e.target.value)}
-                      className="w-full rounded-md border border-[#E7E5E4] px-2.5 py-1 text-xs font-semibold text-[#141413] bg-white focus:outline-none focus:ring-2 focus:ring-[#F58220]"
-                    />
-                    <input
-                      aria-label="Metric value"
-                      type="text"
-                      value={metric.value}
-                      onChange={(e) => handleMetricChange(metric.id, 'value', e.target.value)}
-                      className="w-full rounded-md border border-[#E7E5E4] px-2.5 py-1 tabular-nums-mono text-xl font-bold text-[#F58220] bg-white focus:outline-none focus:ring-2 focus:ring-[#F58220]"
-                    />
-                    <input
-                      aria-label="Metric subtitle"
-                      type="text"
-                      value={metric.unitNote}
-                      onChange={(e) => handleMetricChange(metric.id, 'unitNote', e.target.value)}
-                      className="w-full rounded-md border border-[#E7E5E4] px-2.5 py-1 text-xs text-[#57534E] bg-white focus:outline-none focus:ring-2 focus:ring-[#F58220]"
-                    />
-                    <textarea
-                      aria-label="Metric note"
-                      rows={2}
-                      value={metric.context}
-                      onChange={(e) => handleMetricChange(metric.id, 'context', e.target.value)}
-                      className="w-full rounded-md border border-[#E7E5E4] px-2.5 py-1 text-xs text-[#57534E] bg-white focus:outline-none focus:ring-2 focus:ring-[#F58220]"
-                    />
-                  </div>
-                ) : (
-                  <div className="space-y-1.5">
-                    <p className="text-xs text-[#78716C]">{metric.label}</p>
-                    <p className="tabular-nums-mono text-2xl sm:text-3xl font-bold text-[#141413]">
-                      {metric.value}
-                    </p>
-                    <p className="text-xs font-medium text-[#D96B0C]">{metric.unitNote}</p>
-                    <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed pt-1">
-                      {metric.context}
-                    </p>
-                  </div>
-                )}
-              </div>
-            ))}
           </div>
 
           {/* Founder Perspective — Editorial Story Left, Concept & Conviction Right */}
@@ -1231,11 +1172,20 @@ export function PresentationView({
             </button>
             <button
               type="button"
-              onClick={() => scrollToId('pres-numbers')}
+              onClick={() => scrollToId('pres-rgia-context')}
               className="hover:text-[#141413] transition-colors cursor-pointer"
             >
-              Economics
+              RGIA Context
             </button>
+            {SHOW_DETAILED_ECONOMICS_SECTION && (
+              <button
+                type="button"
+                onClick={() => scrollToId('pres-numbers')}
+                className="hover:text-[#141413] transition-colors cursor-pointer"
+              >
+                Economics
+              </button>
+            )}
             <a
               href="https://www.linkedin.com/in/sreenivasmajji"
               target="_blank"
